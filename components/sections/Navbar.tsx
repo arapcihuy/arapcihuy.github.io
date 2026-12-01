@@ -42,7 +42,7 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
         <div
           className="pointer-events-auto relative z-[60] mx-auto flex flex-row items-center justify-between self-start rounded-full px-3 sm:px-4 py-2 w-full border-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{
-            maxWidth: isScrolled ? "min(90%, 800px)" : "100%",
+            maxWidth: isScrolled ? "min(94%, 980px)" : "100%",
             transform: `translateY(${isScrolled ? 20 : 0}px)`,
             backdropFilter: isScrolled ? "blur(10px)" : "blur(0px)",
             boxShadow: isScrolled ? scrolledShadow : defaultShadow,
