@@ -46,6 +46,11 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning className="antialiased text-zinc-100 bg-[#0a0a0a]" style={{ fontFamily: 'system-ui, -apple-system, "system-ui", "Segoe UI", Roboto, sans-serif' }}>
         {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var i=new Image();i.referrerPolicy="no-referrer";i.src="https://abacus.jasoncameron.dev/hit/arapcihuy-site/home?t="+Date.now();})();`,
+          }}
+        />
       </body>
     </html>
   )
