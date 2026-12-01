@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenapa halaman baru lambat terindeks</title>
+<meta name="description" content="Lima penyebab halaman baru tidak masuk indeks: noindex, canonical salah, tanpa tautan internal, sitemap bermasalah, belum ada permintaan indeks.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arapcihuy.github.io/insight/kenapa-halaman-baru-lambat-terindeks/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kenapa halaman baru lambat terindeks">
+<meta property="og:description" content="Lima penyebab halaman baru tidak masuk indeks: noindex, canonical salah, tanpa tautan internal, sitemap bermasalah, belum ada permintaan indeks.">
+<meta property="og:url" content="https://arapcihuy.github.io/insight/kenapa-halaman-baru-lambat-terindeks/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; background:#0a0a0a; color:#e4e4e7; font-family: system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.7; }
+a { color:#7dd3fc; }
+.wrap { max-width:740px; margin:0 auto; padding:0 22px; }
+header { border-bottom:1px solid #1f1f23; }
+.nav { display:flex; justify-content:space-between; align-items:center; padding:16px 0; font-size:14px; }
+.nav .brand { font-weight:600; color:#f4f4f5; text-decoration:none; }
+.nav a { color:#a1a1aa; text-decoration:none; margin-left:18px; }
+.nav a:hover { color:#f4f4f5; }
+h1 { font-size:38px; line-height:1.15; letter-spacing:-1px; margin:44px 0 14px; color:#fafafa; }
+.dek { font-size:18px; color:#a1a1aa; margin:0 0 8px; }
+.meta { font-size:13px; color:#71717a; margin:18px 0 34px; }
+h2 { font-size:25px; margin:42px 0 12px; color:#fafafa; letter-spacing:-.4px; }
+h3 { font-size:18px; margin:26px 0 8px; color:#f4f4f5; }
+p { margin:0 0 16px; }
+ul, ol { margin:0 0 18px; padding-left:22px; }
+li { margin:7px 0; }
+code { background:#17171b; padding:2px 6px; border-radius:4px; font-size:.9em; }
+pre { background:#111114; border:1px solid #232328; border-radius:10px; padding:16px; overflow:auto; font-size:13px; line-height:1.6; }
+blockquote { margin:22px 0; padding:14px 18px; border-left:3px solid #3f3f46; background:#101013; color:#d4d4d8; }
+.callout { border:1px solid #27272a; border-radius:12px; padding:18px 20px; background:#101013; margin:26px 0; }
+.cta { border:1px solid #2f2f36; border-radius:14px; padding:24px; margin:40px 0; background:#0e0e11; }
+.cta h3 { margin-top:0; }
+.btn { display:inline-block; background:#f4f4f5; color:#0a0a0a; font-weight:600; font-size:14px; padding:11px 20px; border-radius:999px; text-decoration:none; margin-right:10px; }
+.btn.ghost { background:transparent; color:#e4e4e7; border:1px solid #3f3f46; font-weight:500; }
+footer { border-top:1px solid #1f1f23; margin-top:56px; padding:22px 0 60px; color:#71717a; font-size:13px; }
+table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+th, td { border:1px solid #27272a; padding:9px 11px; text-align:left; vertical-align:top; }
+th { background:#111114; color:#f4f4f5; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kenapa halaman baru lambat terindeks", "description": "Lima penyebab halaman baru tidak masuk indeks: noindex, canonical salah, tanpa tautan internal, sitemap bermasalah, belum ada permintaan indeks.", "inLanguage": "id", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "author": {"@type": "Person", "name": "Rasyid Ahmad"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arapcihuy.github.io/insight/kenapa-halaman-baru-lambat-terindeks/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/">arapcihuy</a>
+  <nav><a href="/reviews/">Reviews</a><a href="/products/">Produk</a><a href="/insight/">Panduan</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>Kenapa halaman baru lambat terindeks</h1>
+<p class="dek">Sebelum menyalahkan algoritma, ada lima hal yang bisa diperiksa berurutan. Semuanya bisa dibuktikan, bukan diduga.</p>
+<div class="meta">2 Desember 2026 · 6 menit baca</div>
+
+<p>Halaman sudah tayang, tautannya bisa dibuka, tetapi tidak muncul di hasil pencarian meski sudah lewat sebulan. Ini keluhan yang paling sering, dan penyebabnya hampir selalu teknis, bukan hukuman.</p>
+
+<h2>1. Halaman itu sebenarnya tidak boleh diindeks</h2>
+
+<p>Periksa hal paling mendasar dulu: apakah ada yang memerintahkan mesin pencari untuk menjauh.</p>
+
+<ul>
+  <li><code>&lt;meta name="robots" content="noindex"&gt;</code> di kepala halaman.</li>
+  <li>Header <code>X-Robots-Tag</code> dari server atau hosting.</li>
+  <li><code>robots.txt</code> yang memblokir direktori.</li>
+</ul>
+
+<p>Kesalahan klasik: <code>robots.txt</code> memblokir folder, sementara halaman di dalamnya justru ingin diindeks. Kalau diblokir lewat robots, mesin pencari tidak akan pernah membaca perintah <code>index</code> di dalamnya.</p>
+
+<h2>2. Canonical menunjuk ke tempat lain</h2>
+
+<p>Canonical adalah pernyataan "versi resmi halaman ini adalah URL itu". Kalau tag-nya salah, halamanmu dianggap salinan dan yang diindeks adalah URL lain.</p>
+
+<pre>&lt;link rel="canonical" href="https://domain.com/reviews/artikel/"&gt;</pre>
+
+<p>Dua jebakan yang sering terjadi pada situs statis:</p>
+<ul>
+  <li>Canonical menunjuk URL dengan <code>index.html</code>, sementara yang dibagikan tanpa itu.</li>
+  <li>Canonical masih menunjuk domain staging setelah deploy.</li>
+</ul>
+
+<h2>3. Tidak ada jalur internal menuju halaman itu</h2>
+
+<p>Halaman yang hanya terdaftar di sitemap, tanpa satu pun tautan dari halaman lain, sering dianggap tidak penting. Bukan karena mesin pencari tidak bisa menemukannya, tapi karena tidak ada sinyal bahwa halaman itu layak diprioritaskan.</p>
+
+<p>Minimum yang sehat: satu tautan dari hub, satu dari artikel terkait, dan satu tautan balik dari halaman itu ke hub.</p>
+
+<h2>4. Sitemap salah atau tidak didaftarkan</h2>
+
+<p>Sitemap bukan jaminan, tapi ia mempercepat. Periksa:</p>
+<ul>
+  <li>Semua URL mengembalikan 200, bukan redirect atau 404.</li>
+  <li>Tidak ada URL yang justru <code>noindex</code>.</li>
+  <li><code>lastmod</code> masuk akal, tidak berubah setiap deploy tanpa alasan.</li>
+</ul>
+
+<h2>5. Belum ada sinyal permintaan indeks</h2>
+
+<p>Menunggu itu pilihan, tapi ada cara aktif: IndexNow. Kamu menyiapkan file key di root domain, lalu mengirim daftar URL. Respons 200 atau 202 berarti permintaan diterima.</p>
+
+<pre>curl -X POST https://api.indexnow.org/indexnow \
+  -H "Content-Type: application/json" \
+  -d '{"host":"domain.com","key":"&lt;KEY&gt;",
+       "keyLocation":"https://domain.com/&lt;KEY&gt;.txt",
+       "urlList":["https://domain.com/reviews/artikel/"]}'</pre>
+
+<p>Yang perlu dipahami: ini mempercepat penemuan, bukan menjamin peringkat. Kalau halamannya tipis atau duplikat, mempercepat indeks hanya mempercepat kekecewaan.</p>
+
+<h2>Kalau kelimanya beres tetapi tetap tidak muncul</h2>
+
+<p>Setelah delapan minggu tanpa tayangan sama sekali, penyebabnya biasanya bukan teknis:</p>
+
+<ul>
+  <li><strong>Judulnya tidak menjawab pertanyaan yang dicari orang.</strong> Nama produk saja jarang cukup.</li>
+  <li><strong>Topiknya terlalu sempit</strong> sehingga tidak ada volume pencarian.</li>
+  <li><strong>Domainnya belum punya sinyal apa pun</strong> dan tidak ada kanal distribusi lain.</li>
+</ul>
+
+<p>Pada titik itu, menambah halaman kesepuluh tidak menolong. Yang menolong: satu halaman yang benar-benar menjawab, lalu distribusi lewat kanal lain.</p>
+
+<div class="cta">
+  <h3>Alur lengkapnya, termasuk checklist</h3>
+  <p><strong>Static Site Income Kit</strong> membahas ini sebagai prosedur: struktur URL, canonical, JSON-LD, IndexNow, sampai alur publish lewat pull request.</p>
+  <a class="btn" href="/products/">Lihat produk</a>
+  <a class="btn ghost" href="/products/static-site-income-kit/sample-4-pages.pdf">Unduh contoh</a>
+</div>
+
+</main>
+<footer><div class="wrap">
+  <p>Sebagian tautan di situs ini dapat berupa tautan afiliasi. Jika kamu membeli melalui tautan tersebut, kami dapat menerima komisi tanpa biaya tambahan bagimu.</p>
+  <p>© 2026 arapcihuy · <a href="/reviews/">Reviews</a> · <a href="/products/">Produk</a> · <a href="/insight/">Panduan</a></p>
+</div></footer>
+</body>
+</html>
