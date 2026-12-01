@@ -44,7 +44,8 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
           style={{
             maxWidth: isScrolled ? "min(94%, 980px)" : "100%",
             transform: `translateY(${isScrolled ? 20 : 0}px)`,
-            backdropFilter: isScrolled ? "blur(10px)" : "blur(0px)",
+            backgroundColor: isScrolled ? "rgba(10,10,10,0.92)" : "transparent",
+            backdropFilter: isScrolled ? "blur(14px)" : "blur(0px)",
             boxShadow: isScrolled ? scrolledShadow : defaultShadow,
             backgroundColor: isScrolled ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0)",
           }}
