@@ -66,6 +66,9 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
             <Link href="#contact" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">{t("nav.contact")}</span>
             </Link>
+            <a href="/reviews/" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+              <span className="relative z-20">Reviews</span>
+            </a>
           </div>
 
           {/* Right side: Lang toggle + Download CV */}
@@ -126,6 +129,13 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
               >
                 {t("nav.contact")}
               </Link>
+              <a
+                href="/reviews/"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
+              >
+                Reviews
+              </a>
               <div className="border-t border-white/10 pt-3 mt-2 flex gap-3">
                 <button 
                   onClick={toggleLocale}
