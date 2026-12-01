@@ -37,6 +37,11 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
 
   return (
     <header role="banner" className="fixed top-0 inset-x-0 z-[100] w-full pointer-events-none">
+      {/* Solid scrim behind the floating pill: stops page text showing through around its edges while scrolling */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-[118px] bg-gradient-to-b from-[#05070a] via-[#05070a]/90 to-transparent transition-opacity duration-300 ${isScrolled ? "opacity-100" : "opacity-0"}`}
+      />
       <div className="flex justify-center px-4 py-4 md:py-6">
         {/* Navbar pill — exact hayhasan behavior */}
         <div
