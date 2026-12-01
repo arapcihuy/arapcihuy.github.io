@@ -69,6 +69,12 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
             <a href="/reviews/" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">Reviews</span>
             </a>
+            <a href="/products/" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+              <span className="relative z-20">Produk</span>
+            </a>
+            <a href="/insight/" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+              <span className="relative z-20">Panduan</span>
+            </a>
           </div>
 
           {/* Right side: Lang toggle + Download CV */}
@@ -135,6 +141,20 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
                 className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
               >
                 Reviews
+              </a>
+              <a
+                href="/products/"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
+              >
+                Produk
+              </a>
+              <a
+                href="/insight/"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
+              >
+                Panduan
               </a>
               <div className="border-t border-white/10 pt-3 mt-2 flex gap-3">
                 <button 
