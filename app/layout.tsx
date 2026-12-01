@@ -42,6 +42,7 @@ export default function RootLayout({
         <link rel="shortcut icon" type="image/png" href="/icon.png" />
         <link rel="apple-touch-icon" href="/icon-180.png" />
         <meta name="theme-color" content="#0a0a0a" />
+        <meta name="impact-site-verification" value="9bd5321f-7a76-49db-9141-f9c3e6190315" />
       </head>
       <body suppressHydrationWarning className="antialiased text-zinc-100 bg-[#0a0a0a]" style={{ fontFamily: 'system-ui, -apple-system, "system-ui", "Segoe UI", Roboto, sans-serif' }}>
         {children}
