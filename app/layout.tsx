@@ -48,7 +48,7 @@ export default function RootLayout({
         {children}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var i=new Image();i.referrerPolicy="no-referrer";i.src="https://abacus.jasoncameron.dev/hit/arapcihuy-site/home?t="+Date.now();})();`,
+            __html: `(function(){var i=new Image();i.referrerPolicy="no-referrer";i.src="https://abacus.jasoncameron.dev/hit/arapcihuy-site/root?t="+Date.now();})();`,
           }}
         />
       </body>
