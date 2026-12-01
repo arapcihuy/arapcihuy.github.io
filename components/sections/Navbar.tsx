@@ -56,23 +56,23 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation Links — absolutely centered */}
-          <div className="absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium transition duration-200 lg:flex lg:space-x-2 text-white hover:text-white/80">
-            <Link href="#about" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+          <div className="relative mx-2 hidden min-w-0 flex-1 flex-row items-center justify-center space-x-1 text-sm font-medium transition duration-200 lg:flex lg:space-x-1 text-white hover:text-white/80">
+            <Link href="#about" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">{t("nav.about")}</span>
             </Link>
-            <Link href="#projects" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+            <Link href="#projects" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">{t("nav.projects")}</span>
             </Link>
-            <Link href="#contact" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+            <Link href="#contact" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">{t("nav.contact")}</span>
             </Link>
-            <a href="/reviews/" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+            <a href="/reviews/" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">Reviews</span>
             </a>
-            <a href="/products/" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+            <a href="/products/" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">Produk</span>
             </a>
-            <a href="/insight/" className="relative px-4 py-2 transition-colors text-white hover:text-white/80">
+            <a href="/insight/" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">Panduan</span>
             </a>
           </div>
