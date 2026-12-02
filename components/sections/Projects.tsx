@@ -113,9 +113,9 @@ export default function Projects({ locale }: ProjectsProps) {
           transition={{ duration: 0.6 }}
           className="text-center mb-8 md:mb-12"
         >
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-400">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-400">
             {t("projects.showcase")}
-          </h1>
+          </h2>
           <p className="text-sm md:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
             {t("projects.showcase_desc")}
           </p>
@@ -193,9 +193,9 @@ export default function Projects({ locale }: ProjectsProps) {
               <h2 className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-zinc-400 mb-2">
                 {activeCategory}
               </h2>
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight mb-3 text-white">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight mb-3 text-white">
                 {activeProject.title}
-              </h1>
+              </h2>
               <p className="text-sm md:text-base text-zinc-400 mb-8 max-w-sm leading-relaxed">
                 {activeProject.description}
               </p>
