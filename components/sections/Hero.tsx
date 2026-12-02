@@ -15,6 +15,7 @@ export default function Hero({ locale }: HeroProps) {
 
   return (
     <section id="main-content" className="relative w-full h-screen bg-black overflow-hidden selection:bg-zinc-800">
+      <h1 className="sr-only">Rasyid Achmad — Fullstack Developer dan Cybersecurity Specialist</h1>
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
