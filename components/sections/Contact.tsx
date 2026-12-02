@@ -31,7 +31,7 @@ export default function Contact() {
             {socialLinks.map((link, idx) => (
               <a 
                 key={idx}
-                className="text-white/60 hover:text-white transition-colors duration-300 transform hover:scale-110" 
+                className="inline-flex items-center justify-center p-1 min-h-[24px] min-w-[24px] text-white/60 hover:text-white transition-colors duration-300 transform hover:scale-110" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 href={link.href}
