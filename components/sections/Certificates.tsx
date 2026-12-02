@@ -106,7 +106,7 @@ export default function Certificates({ locale }: CertificatesProps) {
                 {cert.logo ? (
                   <Image src={cert.logo} alt={cert.title} fill className="object-cover" />
                 ) : (
-                  <Award className="text-zinc-500 size-6" />
+                  <Award className="text-zinc-400 size-6" />
                 )}
               </div>
               <div className="flex-1">
@@ -116,7 +116,7 @@ export default function Certificates({ locale }: CertificatesProps) {
                 <p className="text-xs text-zinc-400 mb-2">
                   {cert.issuer}
                 </p>
-                <div className="text-[10px] text-zinc-500 font-mono">
+                <div className="text-[10px] text-zinc-400 font-mono">
                   ID: {cert.id}
                 </div>
               </div>
