@@ -6,6 +6,8 @@ export const metadata = {
   title: "Rasyid Achmad — Fullstack Developer & Cybersecurity",
   description: "Fullstack developer specializing in React, Next.js, Vue, and Laravel. Cybersecurity specialist at Flut. Building secure, scalable web applications.",
   generator: "v0.dev",
+  alternates: { canonical: "https://arapcihuy.github.io/" },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Rasyid Achmad — Fullstack Developer & Cybersecurity",
     description: "Fullstack developer specializing in React, Next.js, Vue, and Laravel. Cybersecurity specialist at Flut. Building secure, scalable web applications.",
@@ -13,7 +15,7 @@ export const metadata = {
     siteName: "Rasyid Achmad",
     images: [
       {
-        url: "/og.png",
+        url: "/og/site-1200x630.png",
         width: 1200,
         height: 630,
         alt: "Rasyid Achmad — Portfolio",
@@ -26,7 +28,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Rasyid Achmad — Fullstack Developer & Cybersecurity",
     description: "Fullstack developer specializing in React, Next.js, Vue, and Laravel. Cybersecurity specialist at Flut.",
-    images: ["/og.png"],
+    images: ["/og/site-1200x630.png"],
   },
 }
 
