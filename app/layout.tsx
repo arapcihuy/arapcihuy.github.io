@@ -48,6 +48,10 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning className="antialiased text-zinc-100 bg-[#0a0a0a]" style={{ fontFamily: 'system-ui, -apple-system, "system-ui", "Segoe UI", Roboto, sans-serif' }}>
         {children}
+        <noscript>
+          <h1>Rasyid Achmad — Fullstack Developer dan Cybersecurity</h1>
+          <p>Portofolio, review perangkat, panduan konten afiliasi, dan produk digital.</p>
+        </noscript>
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var i=new Image();i.referrerPolicy="no-referrer";i.src="https://abacus.jasoncameron.dev/hit/arapcihuy-site/root?t="+Date.now();})();`,
