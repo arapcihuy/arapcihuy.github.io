@@ -89,7 +89,7 @@ export default function About({ locale }: AboutProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-sm font-mono tracking-widest uppercase text-zinc-500"
+            className="text-sm font-mono tracking-widest uppercase text-zinc-400"
           >
             Gallery
           </motion.span>
@@ -186,7 +186,7 @@ export default function About({ locale }: AboutProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="group inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors mb-8"
+            className="group inline-flex items-center gap-2 py-1 min-h-[24px] text-sm font-medium text-white/70 hover:text-white transition-colors mb-8"
           >
             {t("about.learn_more")}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -206,7 +206,7 @@ export default function About({ locale }: AboutProps) {
               <div>
                 <h4 className="font-semibold text-lg">Universitas Islam Indonesia</h4>
                 <p className="text-sm text-zinc-400">Bachelor of Informatics</p>
-                <p className="text-xs text-zinc-500">Sep 2021 – Present</p>
+                <p className="text-xs text-zinc-400">Sep 2021 – Present</p>
               </div>
             </div>
           </motion.div>
@@ -239,7 +239,7 @@ export default function About({ locale }: AboutProps) {
                   </div>
                   <div className="flex-1">
                     <h4 className="font-semibold text-white text-sm">{item.title}</h4>
-                    <p className="text-xs text-zinc-500">{item.period}</p>
+                    <p className="text-xs text-zinc-400">{item.period}</p>
                   </div>
                   <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 text-zinc-400 border border-white/10">
                     {item.type}
