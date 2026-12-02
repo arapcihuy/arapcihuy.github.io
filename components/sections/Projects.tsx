@@ -130,7 +130,7 @@ export default function Projects({ locale }: ProjectsProps) {
                 className={`relative px-3 md:px-5 py-2 md:py-2.5 rounded-full text-[10px] md:text-sm font-medium cursor-pointer transition-all duration-300 whitespace-nowrap shrink-0 ${
                   activeCategory === cat 
                     ? 'bg-zinc-800 text-white border border-white/10' 
-                    : 'text-zinc-500 hover:text-zinc-300 border border-transparent'
+                    : 'text-zinc-400 hover:text-zinc-300 border border-transparent'
                 }`}
               >
                 {cat}
@@ -181,7 +181,7 @@ export default function Projects({ locale }: ProjectsProps) {
                 transition={{ delay: 0.4, duration: 0.5 }}
                 className="absolute -bottom-6 sm:-bottom-8 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap"
               >
-                <a href={activeProject.link !== "#" ? activeProject.link : (activeProject.github !== "#" ? activeProject.github : "#")} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs uppercase tracking-widest text-zinc-500 bg-zinc-950/80 px-2 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/5 backdrop-blur hover:text-zinc-300 hover:border-white/20 transition-all cursor-pointer">
+                <a href={activeProject.link !== "#" ? activeProject.link : (activeProject.github !== "#" ? activeProject.github : "#")} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs uppercase tracking-widest text-zinc-400 bg-zinc-950/80 px-2 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/5 backdrop-blur hover:text-zinc-300 hover:border-white/20 transition-all cursor-pointer">
                   <span className="h-1.5 w-1.5 rounded-full bg-blue-500 animate-pulse" />
                   {activeProject.title}
                 </a>
@@ -190,7 +190,7 @@ export default function Projects({ locale }: ProjectsProps) {
 
             {/* Description — RIGHT */}
             <div className="w-full max-w-md text-left">
-              <h2 className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-zinc-500 mb-2">
+              <h2 className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-zinc-400 mb-2">
                 {activeCategory}
               </h2>
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight mb-3 text-white">
@@ -201,7 +201,7 @@ export default function Projects({ locale }: ProjectsProps) {
               </p>
 
               <div className="w-full">
-                <span className="text-[10px] md:text-xs font-medium text-zinc-500 uppercase tracking-wider font-mono">Gallery</span>
+                <span className="text-[10px] md:text-xs font-medium text-zinc-400 uppercase tracking-wider font-mono">Gallery</span>
                 <div className="flex gap-3 mt-3">
                   {gallery.map((img, idx) => (
                     <div key={idx} className="group relative w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-xl overflow-hidden bg-zinc-900/60 border border-white/5 hover:border-white/20 transition-all duration-300 cursor-pointer">
@@ -234,7 +234,7 @@ export default function Projects({ locale }: ProjectsProps) {
                 {t("projects.all_desc")}
               </p>
             </div>
-            <a href="#projects" className="group flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white mt-4 md:mt-0">
+            <a href="#projects" className="group flex items-center gap-1 py-1 min-h-[24px] text-sm font-medium text-white/80 hover:text-white mt-4 md:mt-0">
               {t("projects.see_all")}
               <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
             </a>
