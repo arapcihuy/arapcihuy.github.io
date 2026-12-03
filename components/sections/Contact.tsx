@@ -45,8 +45,8 @@ export default function Contact({ locale }: ContactProps) {
             <a
               href={whatsappUrl(
                 locale === "ID"
-                  ? "Halo Rasyid, saya mau tanya soal layanan konten TikTok."
-                  : "Hi Rasyid, I'd like to ask about your TikTok content services."
+                  ? "Halo Rasyid, saya mau tanya soal project web atau keamanan."
+                  : "Hi Rasyid, I'd like to ask about a web or security project."
               )}
               target="_blank"
               rel="noreferrer"
@@ -57,7 +57,7 @@ export default function Contact({ locale }: ContactProps) {
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                locale === "ID" ? "Konsultasi konten TikTok" : "TikTok content consultation"
+                locale === "ID" ? "Konsultasi proyek" : "Project inquiry"
               )}`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/5 sm:w-auto"
             >

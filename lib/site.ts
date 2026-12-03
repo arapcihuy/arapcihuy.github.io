@@ -6,5 +6,5 @@ export function whatsappUrl(message: string) {
 }
 
 export const consultationUrl = whatsappUrl(
-  "Halo Rasyid, saya mau konsultasi soal konten TikTok untuk usaha saya."
+  "Halo Rasyid, saya mau tanya soal project web atau keamanan."
 )

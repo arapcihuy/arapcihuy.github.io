@@ -1,5 +1,8 @@
 "use client"
 
+// PARKED: not mounted on the homepage until the TikTok content service is validated.
+// Keep this component for re-enable later; do not add it to ClientPage yet.
+
 import { motion } from "framer-motion"
 import { ArrowUpRight, Check, MessageCircle, ShieldCheck, Sparkles } from "lucide-react"
 import { whatsappUrl } from "@/lib/site"

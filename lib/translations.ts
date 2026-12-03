@@ -1,27 +1,14 @@
 export const translations: { [key: string]: { EN: string; ID: string } } = {
   // Navbar
-  "nav.services": { EN: "Services", ID: "Layanan" },
   "nav.about": { EN: "About", ID: "Tentang" },
   "nav.projects": { EN: "Projects", ID: "Proyek" },
   "nav.contact": { EN: "Contact", ID: "Kontak" },
   "nav.download": { EN: "Download CV", ID: "Unduh CV" },
-  "nav.consult": { EN: "Consult", ID: "Konsultasi" },
 
   // Hero
   "hero.role1": { EN: "Fullstack Developer", ID: "Pengembang Fullstack" },
   "hero.role2": { EN: "Cybersecurity Specialist", ID: "Spesialis Keamanan Siber" },
-  "hero.tagline": { EN: "Secure products. Consistent content.", ID: "Produk aman. Konten konsisten." },
-  "hero.eyebrow": { EN: "For local businesses & brands", ID: "Untuk UMKM & brand lokal" },
-  "hero.offer_title": {
-    EN: "TikTok content that ships, without the production headache.",
-    ID: "Konten TikTok yang jalan, tanpa ribet produksi."
-  },
-  "hero.offer_sub": {
-    EN: "8 ready-to-post videos per month, powered by an AI system and finished by a human.",
-    ID: "8 video siap posting per bulan, dikerjakan dengan sistem AI dan dirapikan manusia."
-  },
-  "hero.cta_primary": { EN: "See packages", ID: "Lihat paket" },
-  "hero.cta_secondary": { EN: "Free consultation", ID: "Konsultasi gratis" },
+  "hero.tagline": { EN: "Secure products. Real impact.", ID: "Produk aman. Hasil nyata." },
 
   // PartnerMarquee
   "partner.heading1": { EN: "Built with real teams.", ID: "Dikerjakan bersama tim nyata." },
@@ -45,8 +32,8 @@ export const translations: { [key: string]: { EN: string; ID: string } } = {
   "about.built": { EN: "Real work. Real results.", ID: "Kerja nyata. Hasil nyata." },
   "about.hi": { EN: "Hi, I'm RASYID ACHMAD.", ID: "Halo, saya RASYID ACHMAD." },
   "about.bio": {
-    EN: "I am a fullstack developer and cybersecurity specialist. I build secure web products end to end, and I help local businesses turn that same systems mindset into consistent TikTok content — without hiring a production team.",
-    ID: "Saya pengembang fullstack dan spesialis keamanan siber. Saya membangun produk web dari hulu ke hilir, dan membantu bisnis lokal mengubah cara kerja yang sama menjadi konten TikTok yang konsisten — tanpa harus punya tim produksi sendiri."
+    EN: "I am a fullstack developer and cybersecurity specialist. I build secure web products end to end — from frontend and backend to security audits — with a focus on clarity, performance, and real business results.",
+    ID: "Saya pengembang fullstack dan spesialis keamanan siber. Saya membangun produk web dari hulu ke hilir — dari frontend dan backend hingga audit keamanan — dengan fokus pada kejelasan, performa, dan hasil nyata."
   },
   "about.learn_more": { EN: "Learn more", ID: "Pelajari selengkapnya" },
   "about.selected_work": { EN: "Selected Work", ID: "Pekerjaan Terpilih" },
