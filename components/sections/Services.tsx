@@ -32,8 +32,8 @@ const copy = {
       {
         title: "Flut App Security Audit",
         meta: "Audit keamanan aplikasi mobile",
-        result: "Analisis statis dan dinamis, uji SSL pinning, autentikasi, dan IDOR dengan langkah reproduksi.",
-        href: "https://github.com/arapcihuy/flut-app-security-audit",
+        result: "Analisis statis dan dinamis, uji SSL pinning, autentikasi, dan IDOR dengan langkah reproduksi. Laporan privat, tersedia saat konsultasi.",
+        href: "",
       },
       {
         title: "TIASA Solution",
@@ -95,8 +95,8 @@ const copy = {
       {
         title: "Flut App Security Audit",
         meta: "Mobile application security audit",
-        result: "Static and dynamic analysis, SSL pinning, authentication, and IDOR testing with reproduction steps.",
-        href: "https://github.com/arapcihuy/flut-app-security-audit",
+        result: "Static and dynamic analysis, SSL pinning, authentication, and IDOR testing with reproduction steps. Private report, available during consultation.",
+        href: "",
       },
       {
         title: "TIASA Solution",
@@ -243,17 +243,21 @@ export default function Services({ locale }: ServicesProps) {
             {t.proof.map((item) => (
               <a
                 key={item.title}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group rounded-xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+                href={item.href || undefined}
+                target={item.href ? "_blank" : undefined}
+                rel={item.href ? "noreferrer" : undefined}
+                className={`group rounded-xl border border-white/10 bg-white/[0.02] p-5 transition-colors ${
+                  item.href ? "hover:border-white/20 hover:bg-white/[0.04]" : "cursor-default"
+                }`}
               >
                 <div className="mb-3 flex items-start justify-between gap-3">
                   <div>
                     <h4 className="text-sm font-semibold text-white">{item.title}</h4>
                     <p className="mt-1 text-[11px] uppercase tracking-wider text-white/40">{item.meta}</p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-white/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white/70" />
+                  {item.href && (
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-white/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white/70" />
+                  )}
                 </div>
                 <p className="text-base leading-relaxed text-white/55">{item.result}</p>
               </a>

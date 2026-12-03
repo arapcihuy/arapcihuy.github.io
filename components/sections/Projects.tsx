@@ -241,15 +241,19 @@ export default function Projects({ locale }: ProjectsProps) {
           </div>
 
           <div className="flex gap-4 md:gap-6 overflow-x-auto pb-6 scrollbar-hide">
-            {projects.map((item, idx) => (
+            {projects.map((item, idx) => {
+              const hasUrl = item.link !== "#" || (item.github !== "#" && Boolean(item.github))
+              return (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="min-w-[260px] md:min-w-[340px] group cursor-pointer transition-all duration-300 hover:-translate-y-2"
-                onClick={() => { const url = item.link !== "#" ? item.link : (item.github !== "#" ? item.github : null); if (url) window.open(url, "_blank"); }}
+                className={`min-w-[260px] md:min-w-[340px] group transition-all duration-300 ${
+                  hasUrl ? "cursor-pointer hover:-translate-y-2" : ""
+                }`}
+                onClick={() => { if (!hasUrl) return; const url = item.link !== "#" ? item.link : item.github; window.open(url, "_blank"); }}
               >
                 <div className="aspect-[3/2] overflow-hidden rounded-xl bg-white/5 mb-3 relative">
                   {item.isVideo ? (
@@ -259,15 +263,18 @@ export default function Projects({ locale }: ProjectsProps) {
                   ) : (
                     <div className="w-full h-full bg-white/10 flex items-center justify-center text-white/20 text-xs">No Image</div>
                   )}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity text-white text-sm bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm">View Details</span>
-                  </div>
+                  {hasUrl && (
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity text-white text-sm bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm">View Details</span>
+                    </div>
+                  )}
                 </div>
                 <div className="text-lg font-medium text-white mb-1">{item.title}</div>
                 <div className="text-[10px] font-medium text-white/50 uppercase tracking-wider mb-1">Category: {item.category}</div>
                 <div className="text-xs text-white/70 line-clamp-2">{item.description}</div>
               </motion.div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </main>

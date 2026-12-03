@@ -195,7 +195,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
     video: "/videos/task-management.mov",
     isVideo: true,
     tags: ["Vue.js", "Firebase", "Vuex"],
-    link: "https://rumbeldirgantara.com",
+    link: "#",
     github: "https://github.com/arapcihuy/jarialjabar",
     category: "web",
   },
@@ -226,7 +226,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
     isVideo: false,
     tags: ["Laravel", "React", "Inertia.js", "TypeScript"],
     link: "#",
-    github: "https://github.com/arapcihuy/sistem-billiard",
+    github: "#",
     category: "web",
   },
   {
@@ -276,7 +276,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
     isVideo: false,
     tags: ["Security", "Penetration Testing", "Mobile"],
     link: "#",
-    github: "https://github.com/arapcihuy/flut-app-security-audit",
+    github: "#",
     category: "security",
   },
   {
@@ -286,7 +286,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
     isVideo: false,
     tags: ["TypeScript", "React", "Enterprise"],
     link: "https://www.tiasasolution.com/",
-    github: "https://github.com/arapcihuy/tiasa-solution",
+    github: "#",
     category: "web",
   },
 ]
