@@ -13,15 +13,11 @@ import Navbar from "@/components/sections/Navbar"
 import SmoothScroll from "@/components/SmoothScroll"
 
 export default function ClientPage() {
-  const [mounted, setMounted] = useState(false)
   const [locale, setLocale] = useState<"EN" | "ID">("EN")
 
   useEffect(() => {
-    setMounted(true)
     document.documentElement.classList.add("dark") // Force dark mode
   }, [])
-
-  if (!mounted) return null
 
   return (
     <SmoothScroll>
