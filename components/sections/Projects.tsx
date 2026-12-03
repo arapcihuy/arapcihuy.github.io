@@ -10,15 +10,15 @@ interface ProjectsProps {
 }
 
 const projectGalleries: { [key: string]: string[] } = {
-  "Security": ["/portfolio/flut-iphone.png", "/portfolio/flut-chess.png", "/portfolio/flut-heads.png"],
-  "SaaS Website": ["/portfolio/cimeds-screenshot.jpg", "/portfolio/flut-hero.png", "/portfolio/flut-iphone.png"],
-  "e-Commerce": ["/portfolio/uiux-1.jpg", "/portfolio/uiux-4.jpg", "/portfolio/uiux-7.jpg"],
-  "CMS Website": ["/portfolio/cbs-portal.jpg", "/portfolio/rumbel-website.jpg", "/portfolio/uiux-8.jpg"],
-  "Monitoring System": ["/portfolio/uiux-7.jpg", "/portfolio/flut-hand-phone.png", "/portfolio/uiux-3.jpg"],
-  "Keamanan": ["/portfolio/flut-iphone.png", "/portfolio/flut-chess.png", "/portfolio/flut-heads.png"],
-  "Sistem Monitoring": ["/portfolio/uiux-7.jpg", "/portfolio/flut-hand-phone.png", "/portfolio/uiux-3.jpg"],
-  "IoT Devices": ["/portfolio/flut-hand-phone.png", "/portfolio/flut-chess.png", "/portfolio/uiux-7.jpg"],
-  "AI": ["/portfolio/flut-heads.png", "/portfolio/flut-iphone.png", "/portfolio/uiux-3.jpg"],
+  "Security": ["/portfolio/flut-iphone.webp", "/portfolio/flut-chess.webp", "/portfolio/flut-heads.webp"],
+  "SaaS Website": ["/portfolio/cimeds-screenshot.webp", "/portfolio/flut-hero.webp", "/portfolio/flut-iphone.webp"],
+  "e-Commerce": ["/portfolio/uiux-1.webp", "/portfolio/uiux-4.webp", "/portfolio/uiux-7.webp"],
+  "CMS Website": ["/portfolio/cbs-portal.jpg", "/portfolio/rumbel-website.jpg", "/portfolio/uiux-8.webp"],
+  "Monitoring System": ["/portfolio/uiux-7.webp", "/portfolio/flut-hand-phone.webp", "/portfolio/uiux-3.webp"],
+  "Keamanan": ["/portfolio/flut-iphone.webp", "/portfolio/flut-chess.webp", "/portfolio/flut-heads.webp"],
+  "Sistem Monitoring": ["/portfolio/uiux-7.webp", "/portfolio/flut-hand-phone.webp", "/portfolio/uiux-3.webp"],
+  "IoT Devices": ["/portfolio/flut-hand-phone.webp", "/portfolio/flut-chess.webp", "/portfolio/uiux-7.webp"],
+  "AI": ["/portfolio/flut-heads.webp", "/portfolio/flut-iphone.webp", "/portfolio/uiux-3.webp"],
 }
 
 /* MacBook 3D — pre-rendered 3D render per category */
@@ -77,18 +77,18 @@ export default function Projects({ locale }: ProjectsProps) {
   const activeProjectName = categoryMap[activeCategory] || "CIMEDs / PT Ontiyus Karya Mulia"
   const activeProject = projects.find(p => p.title === activeProjectName) || projects[0]
   const categoryScreenshots: { [key: string]: string } = {
-    "Security": "/portfolio/macbook-3d-security.png",
-    "Keamanan": "/portfolio/macbook-3d-security.png",
-    "SaaS Website": "/portfolio/macbook-3d-saas.png",
-    "e-Commerce": "/portfolio/macbook-3d-ecommerce.png",
-    "CMS Website": "/portfolio/macbook-3d-cms.png",
-    "Monitoring System": "/portfolio/macbook-3d-monitoring.png",
-    "Sistem Monitoring": "/portfolio/macbook-3d-monitoring.png",
-    "IoT Devices": "/portfolio/macbook-3d-monitoring.png",
-    "AI": "/portfolio/macbook-3d-saas.png"
+    "Security": "/portfolio/macbook-3d-security.webp",
+    "Keamanan": "/portfolio/macbook-3d-security.webp",
+    "SaaS Website": "/portfolio/macbook-3d-saas.webp",
+    "e-Commerce": "/portfolio/macbook-3d-ecommerce.webp",
+    "CMS Website": "/portfolio/macbook-3d-cms.webp",
+    "Monitoring System": "/portfolio/macbook-3d-monitoring.webp",
+    "Sistem Monitoring": "/portfolio/macbook-3d-monitoring.webp",
+    "IoT Devices": "/portfolio/macbook-3d-monitoring.webp",
+    "AI": "/portfolio/macbook-3d-saas.webp"
   }
-  const activeProjectMockup = categoryScreenshots[activeCategory] || activeProject.image || "/portfolio/cimeds-screenshot.jpg"
-  const gallery = projectGalleries[activeCategory] || [activeProjectMockup, "/portfolio/flut-logo.png", "/portfolio/uiux-1.jpg"]
+  const activeProjectMockup = categoryScreenshots[activeCategory] || activeProject.image || "/portfolio/cimeds-screenshot.webp"
+  const gallery = projectGalleries[activeCategory] || [activeProjectMockup, "/portfolio/flut-logo.webp", "/portfolio/uiux-1.webp"]
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -253,7 +253,7 @@ export default function Projects({ locale }: ProjectsProps) {
               >
                 <div className="aspect-[3/2] overflow-hidden rounded-xl bg-white/5 mb-3 relative">
                   {item.isVideo ? (
-                    <video src={item.video} autoPlay loop muted playsInline className="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
+                    <video src={item.video} autoPlay loop muted playsInline preload="none" className="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
                   ) : item.image ? (
                     <Image src={item.image} alt={item.title} fill className="object-cover transition duration-300 group-hover:scale-105" />
                   ) : (

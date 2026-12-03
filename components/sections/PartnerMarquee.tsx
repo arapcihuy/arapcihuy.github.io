@@ -9,17 +9,17 @@ interface PartnerMarqueeProps {
 }
 
 const partners = [
-  { name: "Flut Technology", logo: "/portfolio/flut-logo.png" },
-  { name: "UGM", logo: "/1279831.png" },
-  { name: "CIMEDs", logo: "/ontiyus-logo-full.png" },
-  { name: "CBS", logo: "/logo-cbs.png" },
-  { name: "Bangkit Academy", logo: "/channels4_profile.jpg" },
+  { name: "Flut Technology", logo: "/portfolio/flut-logo.webp" },
+  { name: "UGM", logo: "/1279831.webp" },
+  { name: "CIMEDs", logo: "/ontiyus-logo-full.webp" },
+  { name: "CBS", logo: "/logo-cbs.webp" },
+  { name: "Bangkit Academy", logo: "/channels4_profile.webp" },
   { name: "Cisco", logo: "/Cisco_logo_blue_2016.svg.png" },
-  { name: "Rumbeldirgantara", logo: "/Cropped_Image.png" },
+  { name: "Rumbeldirgantara", logo: "/Cropped_Image.webp" },
   { name: "Rumah Kinclong", logo: "/download (2).png" },
-  { name: "Quondam", logo: "/quondam-logo.png" },
-  { name: "Merdeka Siber", logo: "/logo-merdeka-siber.png" },
-  { name: "9Router", logo: "/logo.png" },
+  { name: "Quondam", logo: "/quondam-logo.webp" },
+  { name: "Merdeka Siber", logo: "/logo-merdeka-siber.webp" },
+  { name: "9Router", logo: "/logo.webp" },
   { name: "Hermes Agent", logo: "/favicon.png" },
 ]
 

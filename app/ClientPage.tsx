@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Hero from "@/components/sections/Hero"
+import Services from "@/components/sections/Services"
 import About from "@/components/sections/About"
 import Projects from "@/components/sections/Projects"
 import Certificates from "@/components/sections/Certificates"
@@ -27,9 +28,10 @@ export default function ClientPage() {
       <main className="min-h-screen bg-[#0a0a0a]">
         <div className="transition-opacity duration-200">
           <Navbar locale={locale} setLocale={setLocale} />
-          {/* Sections: Hero → PartnerMarquee → Projects → About → Gallery → Contact */}
+          {/* Sections: Hero → Services → PartnerMarquee → Projects → About → Gallery → Contact */}
           <div className="w-full">
             <Hero locale={locale} />
+            <Services locale={locale} />
             <PartnerMarquee locale={locale} />
           </div>
           

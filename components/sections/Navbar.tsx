@@ -3,8 +3,9 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
-import { Menu, X, Code2, Download } from "lucide-react"
+import { Menu, X, Code2, MessageCircle } from "lucide-react"
 import { translations } from "@/lib/translations"
+import { consultationUrl } from "@/lib/site"
 
 interface NavbarProps {
   locale: "EN" | "ID"
@@ -62,18 +63,18 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
 
           {/* Desktop Navigation Links — absolutely centered */}
           <div className="relative mx-2 hidden min-w-0 flex-1 flex-row items-center justify-center space-x-1 text-sm font-medium transition duration-200 lg:flex lg:space-x-1 text-white hover:text-white/80">
-            <Link href="#about" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
-              <span className="relative z-20">{t("nav.about")}</span>
+            <Link href="#layanan" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
+              <span className="relative z-20">{t("nav.services")}</span>
             </Link>
             <Link href="#projects" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">{t("nav.projects")}</span>
             </Link>
+            <Link href="#about" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
+              <span className="relative z-20">{t("nav.about")}</span>
+            </Link>
             <Link href="#contact" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">{t("nav.contact")}</span>
             </Link>
-            <a href="/reviews/" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
-              <span className="relative z-20">Reviews</span>
-            </a>
             <a href="/products/" className="relative whitespace-nowrap px-2.5 py-2 transition-colors text-white hover:text-white/80">
               <span className="relative z-20">Produk</span>
             </a>
@@ -82,25 +83,34 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
             </a>
           </div>
 
-          {/* Right side: Lang toggle + Download CV */}
-          <div className="flex items-center gap-4">
-            <button 
+          {/* Right side: Lang toggle + WhatsApp + CV */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
               onClick={toggleLocale}
               className="relative px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200 text-white hover:text-white/80 bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/30 cursor-pointer active:scale-95"
             >
               <span className="relative z-10" style={{ opacity: 1, transform: "none" }}>{locale}</span>
             </button>
-            <a 
-              href="/cv.pdf" 
-              className="px-5 py-2.5 rounded-full bg-white text-black text-sm font-bold relative cursor-pointer hover:-translate-y-0.5 transition-all duration-300 inline-block text-center liquid-glass-btn hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
+            <a
+              href={consultationUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] sm:inline-flex liquid-glass-btn"
             >
-              {t("nav.download")}
+              <MessageCircle className="h-4 w-4" />
+              {t("nav.consult")}
+            </a>
+            <a
+              href="/cv.pdf"
+              className="hidden min-h-[24px] min-w-[24px] items-center justify-center py-1 text-xs font-medium text-white/60 transition-colors hover:text-white md:inline-flex"
+            >
+              CV
             </a>
           </div>
 
           {/* Mobile menu button */}
-          <button 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden ml-3 text-white hover:text-white/80 p-1 cursor-pointer"
             aria-label="Toggle Menu"
           >
@@ -119,34 +129,34 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
             className="lg:hidden overflow-hidden mt-2 mx-4 bg-black/80 backdrop-blur-xl rounded-3xl border border-white/10 pointer-events-auto"
           >
             <div className="flex flex-col space-y-1 p-4">
-              <Link 
-                href="#about" 
+              <Link
+                href="#layanan"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
               >
-                {t("nav.about")}
+                {t("nav.services")}
               </Link>
-              <Link 
-                href="#projects" 
+              <Link
+                href="#projects"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
               >
                 {t("nav.projects")}
               </Link>
-              <Link 
-                href="#contact" 
+              <Link
+                href="#about"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
+              >
+                {t("nav.about")}
+              </Link>
+              <Link
+                href="#contact"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
               >
                 {t("nav.contact")}
               </Link>
-              <a
-                href="/reviews/"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors py-2 px-3 rounded-lg"
-              >
-                Reviews
-              </a>
               <a
                 href="/products/"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -161,16 +171,27 @@ export default function Navbar({ locale, setLocale }: NavbarProps) {
               >
                 Panduan
               </a>
-              <div className="border-t border-white/10 pt-3 mt-2 flex gap-3">
-                <button 
-                  onClick={toggleLocale}
-                  className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white"
+              <div className="border-t border-white/10 pt-3 mt-2 flex flex-col gap-2">
+                <a
+                  href={consultationUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-black"
                 >
-                  {locale}
-                </button>
-                <a href="/cv.pdf" className="flex-1 text-center px-4 py-2 rounded-lg bg-white text-black text-sm font-bold">
-                  {t("nav.download")}
+                  <MessageCircle className="h-4 w-4" />
+                  {t("nav.consult")}
                 </a>
+                <div className="flex gap-3">
+                  <button
+                    onClick={toggleLocale}
+                    className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white"
+                  >
+                    {locale}
+                  </button>
+                  <a href="/cv.pdf" className="flex-1 text-center px-4 py-2 rounded-lg border border-white/20 text-sm font-medium text-white">
+                    {t("nav.download")}
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>

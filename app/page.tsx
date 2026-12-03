@@ -1,9 +1,9 @@
 import ClientPage from "./ClientPage"
 
 export const metadata = {
-  title: "Rasyid Achmad — Fullstack Developer & Cybersecurity",
+  title: "Rasyid Achmad — Fullstack Developer, Cybersecurity & Konten UMKM",
   description:
-    "Fullstack developer specializing in React, Next.js, Vue, and Laravel. Cybersecurity specialist at Flut. Building secure, scalable web applications.",
+    "Fullstack developer dan spesialis keamanan siber. Membantu UMKM tampil konsisten di TikTok dengan sistem AI: 8-16 video siap posting per bulan.",
 }
 
 export default function Page() {

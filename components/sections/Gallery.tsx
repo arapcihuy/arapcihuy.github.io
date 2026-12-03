@@ -6,15 +6,15 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { translations } from "@/lib/translations"
 
 const galleryImages = [
-  { src: "/portfolio/uiux-1.jpg", alt: "UI Design System" },
-  { src: "/portfolio/uiux-2.jpg", alt: "UX Wireframe" },
-  { src: "/portfolio/uiux-3.jpg", alt: "Mobile UI Design" },
-  { src: "/portfolio/uiux-4.jpg", alt: "Dashboard Design" },
-  { src: "/portfolio/uiux-5.jpg", alt: "Design System" },
-  { src: "/portfolio/uiux-6.jpg", alt: "Color Palette" },
-  { src: "/portfolio/uiux-7.jpg", alt: "Mobile App UI" },
-  { src: "/portfolio/uiux-8.jpg", alt: "Analytics Dashboard" },
-  { src: "/portfolio/flut-iphone.png", alt: "Flut App Mockup" },
+  { src: "/portfolio/uiux-1.webp", alt: "UI Design System" },
+  { src: "/portfolio/uiux-2.webp", alt: "UX Wireframe" },
+  { src: "/portfolio/uiux-3.webp", alt: "Mobile UI Design" },
+  { src: "/portfolio/uiux-4.webp", alt: "Dashboard Design" },
+  { src: "/portfolio/uiux-5.webp", alt: "Design System" },
+  { src: "/portfolio/uiux-6.webp", alt: "Color Palette" },
+  { src: "/portfolio/uiux-7.webp", alt: "Mobile App UI" },
+  { src: "/portfolio/uiux-8.webp", alt: "Analytics Dashboard" },
+  { src: "/portfolio/flut-iphone.webp", alt: "Flut App Mockup" },
 ]
 
 interface GalleryProps {

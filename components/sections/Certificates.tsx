@@ -15,7 +15,7 @@ const certificatesData = [
     title: "Bangkit Academy (Google, GoTo, Traveloka)",
     issuer: "Cloud Computing Specialization",
     id: "CC-2024-rasyid",
-    logo: "/channels4_profile.jpg",
+    logo: "/channels4_profile.webp",
     link: "#"
   },
   {
@@ -29,7 +29,7 @@ const certificatesData = [
     title: "Merdeka Siber Academy",
     issuer: "Junior Cybersecurity Analyst",
     id: "MS-2024-cyber",
-    logo: "/logo-merdeka-siber.png",
+    logo: "/logo-merdeka-siber.webp",
     link: "/certificates/MS_BOCSE_20_COE_006.pdf"
   }
 ]

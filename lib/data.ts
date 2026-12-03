@@ -3,7 +3,7 @@
 export const experienceData = [
   {
     title: "Flut Technology (Cybersecurity Team)",
-    logo: "/portfolio/flut-logo.png",
+    logo: "/portfolio/flut-logo.webp",
     bgColor: "bg-white",
     type: "Work",
     role: "Cybersecurity Specialist",
@@ -14,7 +14,7 @@ export const experienceData = [
   },
   {
     title: "PT Ontiyus Karya Mulia (CIMEDs)",
-    logo: "/ontiyus-logo-full.png",
+    logo: "/ontiyus-logo-full.webp",
     bgColor: "bg-white",
     type: "Work",
     role: "Website Developer (Internship)",
@@ -25,7 +25,7 @@ export const experienceData = [
   },
   {
     title: "PT Cakra Bahana Sakti",
-    logo: "/logo-cbs.png",
+    logo: "/logo-cbs.webp",
     bgColor: "bg-white",
     type: "Work",
     role: "Website Portal Developer (Internship)",
@@ -36,7 +36,7 @@ export const experienceData = [
   },
   {
     title: "Rumbeldirgantara",
-    logo: "/Cropped_Image.png",
+    logo: "/Cropped_Image.webp",
     bgColor: "bg-white",
     type: "Project",
     role: "Fullstack Developer",
@@ -58,7 +58,7 @@ export const experienceData = [
   },
   {
     title: "Quondam",
-    logo: "/quondam-logo.png",
+    logo: "/quondam-logo.webp",
     bgColor: "bg-white",
     type: "Project",
     role: "UI/UX Designer & Instructor",
@@ -78,17 +78,17 @@ export const skillsData = {
 
 export const galleryData = [
   {
-    image: "/portfolio/flut-hero.png",
+    image: "/portfolio/flut-hero.webp",
     title: "Flut Hero",
     alt: "Flut Visual Head Dots"
   },
   {
-    image: "/portfolio/flut-iphone.png",
+    image: "/portfolio/flut-iphone.webp",
     title: "Flut iPhone Mockup",
     alt: "Flut App on iPhone"
   },
   {
-    image: "/portfolio/flut-chess.png",
+    image: "/portfolio/flut-chess.webp",
     title: "Flut Chess Strategy",
     alt: "Strategic thinking"
   }
@@ -98,7 +98,7 @@ export const projectsData = [
   {
     title: "Flut App — Cybersecurity",
     description: "Video-first hiring platform secured by our cybersecurity team.",
-    image: "/portfolio/flut-iphone.png",
+    image: "/portfolio/flut-iphone.webp",
     isVideo: false,
     tags: ["Security", "Penetration Testing", "Infrastructure"],
     link: "https://flutapp.com",
@@ -160,7 +160,7 @@ export const projectsData = [
 export const educationData = [
   {
     title: "Bangkit Academy",
-    logo: "/channels4_profile.jpg",
+    logo: "/channels4_profile.webp",
     period: "February 2023 - July 2023",
     role: "Cloud Computing",
     grade: "Grade A",
@@ -180,7 +180,7 @@ export const educationData = [
   },
   {
     title: "Universitas Islam Indonesia",
-    logo: "/1279831.png",
+    logo: "/1279831.webp",
     period: "2021 - Current",
     role: "Computer Science",
     degree: "Bachelor's Degree",
@@ -190,7 +190,7 @@ export const educationData = [
   },
   {
     title: "Merdeka Siber",
-    logo: "/logo-merdeka-siber.png",
+    logo: "/logo-merdeka-siber.webp",
     period: "2024",
     role: "Cybersecurity Talent",
     description: "Participated in the national cybersecurity talent development program. Trained in practical penetration testing, incident response, and web application security auditing, adhering to industry standards for protecting digital assets and infrastructure.",

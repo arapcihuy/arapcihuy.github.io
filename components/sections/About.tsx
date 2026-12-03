@@ -29,7 +29,7 @@ export default function About({ locale }: AboutProps) {
   // Exact hayhasan ranges:
   // scale(0.92) to scale(1)
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.9, 1, 0.9])
-  
+
   // translateY from 250px to -250px and opacity fade
   const textY = useTransform(scrollYProgress, [0, 0.5, 1], [150, 0, -150])
   const textOpacity = useTransform(scrollYProgress, [0, 0.25, 0.5, 0.75, 1], [0, 0.5, 1, 0.5, 0])
@@ -47,20 +47,20 @@ export default function About({ locale }: AboutProps) {
   return (
     <section id="about" className="w-full bg-black py-12 sm:py-16 md:py-20 text-white overflow-hidden">
       {/* Collaborate Section — Exactly matching hayhasan.my.id sticky scroll parallax */}
-      <div 
+      <div
         ref={collaborateContainerRef}
         className="relative h-[65vh] sm:h-[75vh] md:h-[80vh] w-full max-w-7xl mx-auto mb-16 px-4"
       >
         {/* Sticky wrapper for image */}
-        <motion.div 
+        <motion.div
           style={{ scale }}
           className="sticky top-0 z-0 h-full w-full overflow-hidden rounded-xl sm:rounded-2xl md:rounded-3xl bg-neutral-950"
         >
-          <Image 
-            src="/portfolio/flut-hero.png" 
-            alt="Collaborate background" 
-            fill 
-            className="object-cover opacity-35" 
+          <Image
+            src="/portfolio/flut-hero.webp"
+            alt="Collaborate background"
+            fill
+            className="object-cover opacity-35"
             priority
           />
           {/* Exact hayhasan backdrop-filter overlay */}
@@ -68,7 +68,7 @@ export default function About({ locale }: AboutProps) {
         </motion.div>
 
         {/* Parallax moving text container over sticky wrapper */}
-        <motion.div 
+        <motion.div
           style={{ y: textY, opacity: textOpacity }}
           className="absolute left-0 top-0 flex h-full w-full flex-col items-center justify-center px-4 text-white pointer-events-none z-10"
         >
@@ -113,14 +113,14 @@ export default function About({ locale }: AboutProps) {
           className="flex gap-4 overflow-x-auto px-4 sm:px-8 md:px-12 lg:px-16 pb-4 scrollbar-hide snap-x snap-mandatory"
         >
           {[
-            { src: "/portfolio/flut-chess.png", alt: "Chess Strategy" },
-            { src: "/portfolio/uiux-1.jpg", alt: "UI Design" },
-            { src: "/portfolio/flut-hand-phone.png", alt: "Mobile Preview" },
-            { src: "/portfolio/uiux-3.jpg", alt: "Mobile UI" },
-            { src: "/portfolio/flut-heads.png", alt: "Neural Design" },
-            { src: "/portfolio/uiux-4.jpg", alt: "Dashboard" },
-            { src: "/portfolio/flut-iphone.png", alt: "Flut iPhone" },
-            { src: "/portfolio/uiux-5.jpg", alt: "Design System" },
+            { src: "/portfolio/flut-chess.webp", alt: "Chess Strategy" },
+            { src: "/portfolio/uiux-1.webp", alt: "UI Design" },
+            { src: "/portfolio/flut-hand-phone.webp", alt: "Mobile Preview" },
+            { src: "/portfolio/uiux-3.webp", alt: "Mobile UI" },
+            { src: "/portfolio/flut-heads.webp", alt: "Neural Design" },
+            { src: "/portfolio/uiux-4.webp", alt: "Dashboard" },
+            { src: "/portfolio/flut-iphone.webp", alt: "Flut iPhone" },
+            { src: "/portfolio/uiux-5.webp", alt: "Design System" },
           ].map((item, i) => (
             <motion.div
               key={i}
@@ -129,11 +129,11 @@ export default function About({ locale }: AboutProps) {
               transition={{ duration: 0.6, delay: i * 0.1 }}
               className="relative flex-shrink-0 w-48 h-64 sm:w-56 sm:h-72 md:w-64 md:h-80 rounded-2xl overflow-hidden snap-center liquid-glass-card"
             >
-              <Image 
-                src={item.src} 
-                alt={item.alt} 
-                fill 
-                className="object-cover transition-transform duration-500 hover:scale-110" 
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                className="object-cover transition-transform duration-500 hover:scale-110"
               />
             </motion.div>
           ))}
@@ -152,7 +152,7 @@ export default function About({ locale }: AboutProps) {
             className="relative w-48 h-48 sm:w-56 sm:h-56 mb-8 rounded-2xl overflow-hidden"
           >
             <Image
-              src="/portfolio/profile-rasyid.png"
+              src="/portfolio/profile-rasyid.webp"
               alt="Rasyid Achmad"
               fill
               className="object-cover object-top"
@@ -179,7 +179,7 @@ export default function About({ locale }: AboutProps) {
           >
             {t("about.bio")}
           </motion.p>
-          
+
           <motion.a
             href="#projects"
             initial={{ opacity: 0, y: 30 }}
@@ -191,7 +191,7 @@ export default function About({ locale }: AboutProps) {
             {t("about.learn_more")}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </motion.a>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

@@ -1,39 +1,52 @@
 export const translations: { [key: string]: { EN: string; ID: string } } = {
   // Navbar
+  "nav.services": { EN: "Services", ID: "Layanan" },
   "nav.about": { EN: "About", ID: "Tentang" },
   "nav.projects": { EN: "Projects", ID: "Proyek" },
   "nav.contact": { EN: "Contact", ID: "Kontak" },
   "nav.download": { EN: "Download CV", ID: "Unduh CV" },
+  "nav.consult": { EN: "Consult", ID: "Konsultasi" },
 
   // Hero
-  "hero.role1": { EN: "Frontend Developer", ID: "Pengembang Frontend" },
-  "hero.role2": { EN: "UI/UX Designer", ID: "Desainer UI/UX" },
-  "hero.tagline": { EN: "Building high-performance web experiences", ID: "Membangun pengalaman web berkinerja tinggi" },
+  "hero.role1": { EN: "Fullstack Developer", ID: "Pengembang Fullstack" },
+  "hero.role2": { EN: "Cybersecurity Specialist", ID: "Spesialis Keamanan Siber" },
+  "hero.tagline": { EN: "Secure products. Consistent content.", ID: "Produk aman. Konten konsisten." },
+  "hero.eyebrow": { EN: "For local businesses & brands", ID: "Untuk UMKM & brand lokal" },
+  "hero.offer_title": {
+    EN: "TikTok content that ships, without the production headache.",
+    ID: "Konten TikTok yang jalan, tanpa ribet produksi."
+  },
+  "hero.offer_sub": {
+    EN: "8 ready-to-post videos per month, powered by an AI system and finished by a human.",
+    ID: "8 video siap posting per bulan, dikerjakan dengan sistem AI dan dirapikan manusia."
+  },
+  "hero.cta_primary": { EN: "See packages", ID: "Lihat paket" },
+  "hero.cta_secondary": { EN: "Free consultation", ID: "Konsultasi gratis" },
 
   // PartnerMarquee
-  "partner.heading1": { EN: "Trusted by experts.", ID: "Dipercaya oleh para ahli." },
-  "partner.heading2": { EN: "Used by the leaders.", ID: "Digunakan oleh para pemimpin." },
+  "partner.heading1": { EN: "Built with real teams.", ID: "Dikerjakan bersama tim nyata." },
+  "partner.heading2": { EN: "Product, health, and security work.", ID: "Produk, kesehatan, dan keamanan." },
 
   // Projects
-  "projects.showcase": { EN: "Project Showcase", ID: "Showcase Proyek" },
-  "projects.showcase_desc": { 
-    EN: "Explore our innovative product lineup. Each variant is engineered for excellence, delivering exceptional performance tailored to your needs.", 
-    ID: "Jelajahi rangkaian produk inovatif kami. Setiap varian dirancang untuk keunggulan, memberikan performa luar biasa yang disesuaikan dengan kebutuhan Anda." 
+  "projects.showcase": { EN: "Selected Work", ID: "Karya Terpilih" },
+  "projects.showcase_desc": {
+    EN: "Real projects, shipped end to end. From a medical portal with UGM to mobile security audits and FnB POS systems.",
+    ID: "Proyek nyata yang dikerjakan dari hulu ke hilir. Dari portal medis bersama UGM sampai audit keamanan mobile dan sistem POS FnB."
   },
   "projects.all": { EN: "All Projects", ID: "Semua Proyek" },
   "projects.all_desc": {
-    EN: "Explore my portfolio — every project is a meaningful story. A collection of creative projects and innovative solutions built with passion and technical expertise.",
-    ID: "Jelajahi portofolio saya — setiap proyek adalah cerita yang bermakna. Koleksi proyek kreatif dan solusi inovatif yang dibangun dengan semangat dan keahlian teknis."
+    EN: "A collection of fullstack, security, IoT, and UI/UX projects. Each one has a clear problem, process, and result.",
+    ID: "Kumpulan proyek fullstack, keamanan, IoT, dan UI/UX. Setiap proyek punya masalah, proses, dan hasil yang jelas."
   },
   "projects.see_all": { EN: "See all Project", ID: "Lihat semua Proyek" },
 
   // About
-  "about.collaborate": { EN: "Collaborate", ID: "Kolaborasi" },
-  "about.built": { EN: "Built for all of us.", ID: "Dibangun untuk kita semua." },
+  "about.collaborate": { EN: "Let's work together", ID: "Mari bekerja sama" },
+  "about.built": { EN: "Real work. Real results.", ID: "Kerja nyata. Hasil nyata." },
   "about.hi": { EN: "Hi, I'm RASYID ACHMAD.", ID: "Halo, saya RASYID ACHMAD." },
   "about.bio": {
-    EN: "I am a Frontend Developer and UI/UX Designer specializing in building high-performance, visually stunning web experiences. With deep expertise in React, Next.js, and modern animation libraries, I bridge the gap between complex engineering and human-centered design.",
-    ID: "Saya adalah Pengembang Frontend dan Desainer UI/UX yang berspesialisasi dalam membangun pengalaman web berkinerja tinggi dan menawan secara visual. Dengan keahlian mendalam di React, Next.js, dan pustaka animasi modern, saya menjembatani celah antara rekayasa kompleks dan desain yang berpusat pada manusia."
+    EN: "I am a fullstack developer and cybersecurity specialist. I build secure web products end to end, and I help local businesses turn that same systems mindset into consistent TikTok content — without hiring a production team.",
+    ID: "Saya pengembang fullstack dan spesialis keamanan siber. Saya membangun produk web dari hulu ke hilir, dan membantu bisnis lokal mengubah cara kerja yang sama menjadi konten TikTok yang konsisten — tanpa harus punya tim produksi sendiri."
   },
   "about.learn_more": { EN: "Learn more", ID: "Pelajari selengkapnya" },
   "about.selected_work": { EN: "Selected Work", ID: "Pekerjaan Terpilih" },
@@ -41,21 +54,27 @@ export const translations: { [key: string]: { EN: string; ID: string } } = {
 
   // Gallery
   "gallery.label": { EN: "Activity Documentation", ID: "Dokumentasi Kegiatan" },
-  "gallery.title": { EN: "Building the Future", ID: "Membangun Masa Depan" },
+  "gallery.title": { EN: "Behind the work", ID: "Di balik karya" },
   "gallery.view": { EN: "View", ID: "Lihat" },
 
   // Contact
   "contact.label": { EN: "[ Get in Touch ]", ID: "[ Hubungi Saya ]" },
-  "contact.heading1": { EN: "Let's build", ID: "Mari membangun" },
-  "contact.heading2": { EN: "something great.", ID: "sesuatu yang hebat." },
-  "contact.copyright": { EN: "Crafted with Precision", ID: "Dibuat dengan Presisi" },
+  "contact.heading1": { EN: "Let's build", ID: "Mari bangun" },
+  "contact.heading2": { EN: "something useful.", ID: "sesuatu yang berguna." },
+  "contact.sub": {
+    EN: "Tell me what you need. I usually reply within a few hours.",
+    ID: "Ceritakan kebutuhan Anda. Saya biasanya membalas dalam beberapa jam."
+  },
+  "contact.whatsapp": { EN: "Chat on WhatsApp", ID: "Chat WhatsApp" },
+  "contact.email": { EN: "Send an email", ID: "Kirim email" },
+  "contact.copyright": { EN: "Crafted with care", ID: "Dibuat dengan teliti" },
 }
 
 // Translate experience and project data dynamically
 export const translatedExperience = (locale: "EN" | "ID") => [
   {
     title: "Flut Technology (Cybersecurity Team)",
-    logo: "/portfolio/flut-logo.png",
+    logo: "/portfolio/flut-logo.webp",
     bgColor: "bg-white",
     type: locale === "EN" ? "Work" : "Pekerjaan",
     role: locale === "EN" ? "Cybersecurity Specialist" : "Spesialis Keamanan Siber",
@@ -67,7 +86,7 @@ export const translatedExperience = (locale: "EN" | "ID") => [
   },
   {
     title: "PT Ontiyus Karya Mulia (CIMEDs)",
-    logo: "/ontiyus-logo-full.png",
+    logo: "/ontiyus-logo-full.webp",
     bgColor: "bg-white",
     type: locale === "EN" ? "Work" : "Pekerjaan",
     role: locale === "EN" ? "Website Developer (Internship)" : "Pengembang Website (Magang)",
@@ -79,7 +98,7 @@ export const translatedExperience = (locale: "EN" | "ID") => [
   },
   {
     title: "PT Cakra Bahana Sakti",
-    logo: "/logo-cbs.png",
+    logo: "/logo-cbs.webp",
     bgColor: "bg-white",
     type: locale === "EN" ? "Work" : "Pekerjaan",
     role: locale === "EN" ? "Website Portal Developer (Internship)" : "Pengembang Portal Website (Magang)",
@@ -91,7 +110,7 @@ export const translatedExperience = (locale: "EN" | "ID") => [
   },
   {
     title: "Rumbeldirgantara",
-    logo: "/Cropped_Image.png",
+    logo: "/Cropped_Image.webp",
     bgColor: "bg-white",
     type: locale === "EN" ? "Project" : "Proyek",
     role: "Fullstack Developer",
@@ -115,7 +134,7 @@ export const translatedExperience = (locale: "EN" | "ID") => [
   },
   {
     title: "Quondam",
-    logo: "/quondam-logo.png",
+    logo: "/quondam-logo.webp",
     bgColor: "bg-white",
     type: locale === "EN" ? "Project" : "Proyek",
     role: "UI/UX Designer & Instructor",
@@ -127,7 +146,7 @@ export const translatedExperience = (locale: "EN" | "ID") => [
   },
   {
     title: "TIASA Solution",
-    logo: "/portfolio/tiasa-hero.png",
+    logo: "/portfolio/tiasa-hero.webp",
     bgColor: "bg-white",
     type: locale === "EN" ? "Work" : "Pekerjaan",
     role: locale === "EN" ? "Fullstack Developer" : "Pengembang Fullstack",
@@ -143,7 +162,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
   {
     title: "Flut App — Cybersecurity",
     description: locale === "EN" ? "Video-first hiring platform secured by our cybersecurity team." : "Platform perekrutan berbasis video yang diamankan oleh tim keamanan siber kami.",
-    image: "/portfolio/flut-iphone.png",
+    image: "/portfolio/flut-iphone.webp",
     isVideo: false,
     tags: ["Security", "Penetration Testing", "Infrastructure"],
     link: "https://flutapp.com",
@@ -203,7 +222,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
   {
     title: "Sistem Billiard",
     description: locale === "EN" ? "Multi-tenant billiard hall management system with real-time tracking, table reservations, and payment integration." : "Sistem manajemen hall biliar multi-tenant dengan pelacakan real-time, reservasi meja, dan integrasi pembayaran.",
-    image: "/portfolio/sistem-billiard.jpg",
+    image: "/portfolio/sistem-billiard.webp",
     isVideo: false,
     tags: ["Laravel", "React", "Inertia.js", "TypeScript"],
     link: "#",
@@ -213,7 +232,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
   {
     title: "ESP32 DHT11 Monitoring",
     description: locale === "EN" ? "Real-time temperature and humidity monitoring system using ESP32 and DHT-11 sensor with live dashboard." : "Sistem monitoring suhu dan kelembaban secara real-time menggunakan ESP32 dan sensor DHT-11 dengan dashboard live.",
-    image: "/portfolio/esp32-monitoring.jpg",
+    image: "/portfolio/esp32-monitoring.webp",
     isVideo: false,
     tags: ["ESP32", "TypeScript", "IoT", "Real-time"],
     link: "#",
@@ -253,7 +272,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
   {
     title: "Flut Security Audit",
     description: locale === "EN" ? "Professional security audit report — mobile penetration testing portfolio for Flut App." : "Laporan audit keamanan profesional — portofolio penetration testing mobile untuk Flut App.",
-    image: "/portfolio/flut-iphone.png",
+    image: "/portfolio/flut-iphone.webp",
     isVideo: false,
     tags: ["Security", "Penetration Testing", "Mobile"],
     link: "#",
@@ -263,7 +282,7 @@ export const translatedProjects = (locale: "EN" | "ID") => [
   {
     title: "TIASA Solution",
     description: locale === "EN" ? "Enterprise solution platform built with TypeScript for business process automation." : "Platform solusi enterprise yang dibangun dengan TypeScript untuk otomatisasi proses bisnis.",
-    image: "/portfolio/tiasa-hero.png",
+    image: "/portfolio/tiasa-hero.webp",
     isVideo: false,
     tags: ["TypeScript", "React", "Enterprise"],
     link: "https://www.tiasasolution.com/",
