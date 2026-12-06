@@ -176,7 +176,7 @@ export const educationData = [
     description: "Completed an intensive Cisco Networking Academy certification program. Acquired hands-on knowledge in network defense, cryptography principles, and identifying system vulnerabilities to secure IT infrastructure against modern cyber threats.",
     delay: "0.05s",
     type: "Certification",
-    link: "/certificates/cybersecurity-essentials.pdf",
+    link: "/certificates/cisco-cybersecurity-essentials.pdf",
   },
   {
     title: "Universitas Islam Indonesia",
@@ -191,9 +191,9 @@ export const educationData = [
   {
     title: "Merdeka Siber",
     logo: "/logo-merdeka-siber.webp",
-    period: "2024",
+    period: "2025 – 2026",
     role: "Cybersecurity Talent",
-    description: "Participated in the national cybersecurity talent development program. Trained in practical penetration testing, incident response, and web application security auditing, adhering to industry standards for protecting digital assets and infrastructure.",
+    description: "Completed the Cyber Security Engineer Bootcamp (Batch #20, Certificate of Excellence) and Linux Commands Task 1 — 50/50 challenges, 250 points — through Merdeka Siber's national cybersecurity talent program, covering practical Linux, penetration testing, incident response, and web application security.",
     delay: "0.15s",
     type: "Certification",
     link: "/certificates/MS_BOCSE_20_COE_006.pdf",

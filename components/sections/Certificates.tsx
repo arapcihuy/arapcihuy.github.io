@@ -5,34 +5,11 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight, Award } from "lucide-react"
 import { translations } from "@/lib/translations"
+import { certificatesData } from "@/lib/certificates"
 
 interface CertificatesProps {
   locale: "EN" | "ID"
 }
-
-const certificatesData = [
-  {
-    title: "Bangkit Academy (Google, GoTo, Traveloka)",
-    issuer: "Cloud Computing Specialization",
-    id: "CC-2024-rasyid",
-    logo: "/channels4_profile.webp",
-    link: "#"
-  },
-  {
-    title: "Cisco Networking Academy",
-    issuer: "Introduction to Cybersecurity",
-    id: "CS-2024-cisco",
-    logo: "/Cisco_logo_blue_2016.svg.png",
-    link: "/certificates/cybersecurity-essentials.pdf"
-  },
-  {
-    title: "Merdeka Siber Academy",
-    issuer: "Junior Cybersecurity Analyst",
-    id: "MS-2024-cyber",
-    logo: "/logo-merdeka-siber.webp",
-    link: "/certificates/MS_BOCSE_20_COE_006.pdf"
-  }
-]
 
 export default function Certificates({ locale }: CertificatesProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -52,7 +29,7 @@ export default function Certificates({ locale }: CertificatesProps) {
   }
 
   return (
-    <section className="w-full bg-[#070707] py-16 md:py-24 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative overflow-hidden">
+    <section id="certificates" className="w-full bg-[#070707] py-16 md:py-24 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative overflow-hidden">
       {/* Dynamic background matching hayhasan */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_right_20%,rgba(59,130,246,0.05),transparent_40%)] pointer-events-none" />
 
@@ -60,12 +37,12 @@ export default function Certificates({ locale }: CertificatesProps) {
         <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h2 className="mb-2 text-2xl sm:text-3xl font-semibold text-white md:text-4xl">
-              {locale === "EN" ? "Certificate Programs" : "Program Sertifikasi"}
+              {locale === "EN" ? "Certifications & Credentials" : "Sertifikasi & Kredensial"}
             </h2>
             <p className="text-xs sm:text-sm text-white/70 md:text-base max-w-2xl">
               {locale === "EN" 
-                ? "Explore professional certification programs from leading tech companies. Build your skills and advance your career with industry-recognized credentials."
-                : "Jelajahi program sertifikasi profesional dari perusahaan teknologi terkemuka. Bangun keahlian Anda dan tingkatkan karier dengan kredensial yang diakui industri."}
+                ? "Verified credentials earned in cybersecurity, networking, and full-stack engineering — from Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, and Merdeka Siber."
+                : "Kredensial terverifikasi di bidang keamanan siber, jaringan, dan full-stack — dari Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, dan Merdeka Siber."}
             </p>
           </div>
           
@@ -116,8 +93,11 @@ export default function Certificates({ locale }: CertificatesProps) {
                 <p className="text-xs text-zinc-400 mb-2">
                   {cert.issuer}
                 </p>
-                <div className="text-[10px] text-zinc-400 font-mono">
-                  ID: {cert.id}
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-zinc-400 font-mono">
+                  <span>{cert.date}</span>
+                  <span className="truncate max-w-[22rem]" title={cert.credential}>
+                    ID: {cert.credential}
+                  </span>
                 </div>
               </div>
             </motion.a>
