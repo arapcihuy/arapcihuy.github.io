@@ -13,6 +13,20 @@ export interface Certificate {
 // public/certificates. Urut dari yang terbaru.
 export const certificatesData: Certificate[] = [
   {
+    title: "Introduction to Critical Infrastructure Protection (ICIP)",
+    issuer: "OPSWAT Academy",
+    date: "06 Dec 2026",
+    credential: "Certificate ID 8IDtsyLmfw · berlaku s.d. 06 Dec 2027",
+    link: "/certificates/opswat-introduction-critical-infrastructure-protection.pdf",
+  },
+  {
+    title: "Foundations of Cyber Threat Intelligence",
+    issuer: "AttackIQ Academy",
+    date: "06 Dec 2026",
+    credential: "Certificate ID 6711 · final exam 95/100",
+    link: "/certificates/attackiq-foundations-cyber-threat-intelligence.pdf",
+  },
+  {
     title: "Fortinet FortiGate 7.6 Operator (NSE 3 track) — Course Completion",
     issuer: "Fortinet Training Institute",
     date: "06 Dec 2026",

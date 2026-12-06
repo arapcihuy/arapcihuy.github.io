@@ -41,8 +41,8 @@ export default function Certificates({ locale }: CertificatesProps) {
             </h2>
             <p className="text-xs sm:text-sm text-white/70 md:text-base max-w-2xl">
               {locale === "EN" 
-                ? "Verified credentials earned in cybersecurity, networking, and full-stack engineering — from Fortinet, Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, and Merdeka Siber."
-                : "Kredensial terverifikasi di bidang keamanan siber, jaringan, dan full-stack — dari Fortinet, Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, dan Merdeka Siber."}
+                ? "Verified credentials earned in cybersecurity, networking, and full-stack engineering — from OPSWAT, AttackIQ, Fortinet, Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, and Merdeka Siber."
+                : "Kredensial terverifikasi di bidang keamanan siber, jaringan, dan full-stack — dari OPSWAT, AttackIQ, Fortinet, Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, dan Merdeka Siber."}
             </p>
           </div>
           
