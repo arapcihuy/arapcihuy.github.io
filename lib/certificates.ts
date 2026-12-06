@@ -13,6 +13,13 @@ export interface Certificate {
 // public/certificates. Urut dari yang terbaru.
 export const certificatesData: Certificate[] = [
   {
+    title: "Foundations of CTEM (Continuous Threat Exposure Management)",
+    issuer: "AttackIQ Academy",
+    date: "07 Dec 2026",
+    credential: "7 CPE credits · final exam 100/100 · Credly badge",
+    link: "/certificates/foundations-of-ctem.pdf",
+  },
+  {
     title: "Introduction to Critical Infrastructure Protection (ICIP)",
     issuer: "OPSWAT Academy",
     date: "06 Dec 2026",
