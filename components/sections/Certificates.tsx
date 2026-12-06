@@ -41,8 +41,8 @@ export default function Certificates({ locale }: CertificatesProps) {
             </h2>
             <p className="text-xs sm:text-sm text-white/70 md:text-base max-w-2xl">
               {locale === "EN" 
-                ? "Verified credentials earned in cybersecurity, networking, and full-stack engineering — from Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, and Merdeka Siber."
-                : "Kredensial terverifikasi di bidang keamanan siber, jaringan, dan full-stack — dari Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, dan Merdeka Siber."}
+                ? "Verified credentials earned in cybersecurity, networking, and full-stack engineering — from Fortinet, Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, and Merdeka Siber."
+                : "Kredensial terverifikasi di bidang keamanan siber, jaringan, dan full-stack — dari Fortinet, Cisco, Simplilearn, Digital Talent Scholarship, Sleuth Kit Labs, dan Merdeka Siber."}
             </p>
           </div>
           
@@ -87,7 +87,7 @@ export default function Certificates({ locale }: CertificatesProps) {
                 )}
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-white text-sm sm:text-base mb-1 line-clamp-2">
+                <h3 className="font-semibold text-white text-sm sm:text-base mb-1 line-clamp-3">
                   {cert.title}
                 </h3>
                 <p className="text-xs text-zinc-400 mb-2">
