@@ -31,7 +31,7 @@ export default function Contact() {
             {socialLinks.map((link, idx) => (
               <a 
                 key={idx}
-                className="text-white/60 hover:text-white transition-colors duration-300 transform hover:scale-110" 
+                className="text-white/60 hover:text-white transition-colors duration-300 transform hover:scale-110 p-1 inline-flex items-center justify-center" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 href={link.href}
@@ -44,10 +44,10 @@ export default function Contact() {
 
         {/* Footer bottom */}
         <div className="w-full flex flex-col sm:flex-row items-center justify-between border-t border-white/5 pt-8 text-center sm:text-left gap-4">
-          <p className="text-zinc-600 font-mono text-xs uppercase tracking-widest">
+          <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest">
             &copy; {currentYear} RASYID. All rights reserved.
           </p>
-          <p className="text-zinc-600 font-mono text-xs uppercase tracking-widest">
+          <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest">
             Crafted by Rasyid
           </p>
         </div>

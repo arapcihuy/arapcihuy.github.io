@@ -59,7 +59,7 @@ export default function Gallery({ locale }: GalleryProps) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-sm font-mono tracking-widest uppercase text-zinc-500 mb-4"
+          className="text-sm font-mono tracking-widest uppercase text-zinc-400 mb-4"
         >
           {t("gallery.label")}
         </motion.h2>
