@@ -13,6 +13,16 @@ export interface Certificate {
 // public/certificates. Urut dari yang terbaru.
 export const certificatesData: Certificate[] = [
   {
+    title: "Fortinet NSE 2 — Introduction to Next Generation Firewall 1.0 (Course Completion)",
+    issuer: "Fortinet Training Institute",
+    date: "06 Dec 2026",
+    credential: "Certificate ID 6565809265RA",
+    link: "/certificates/fortinet-nse2-introduction-ngfw.pdf",
+    logo: "/logo-fortinet.png",
+    logoLight: true,
+    logoWide: true,
+  },
+  {
     title: "Fortinet NSE 1 — Cybersecurity and Cloud Fundamentals 1.0 (Course Completion)",
     issuer: "Fortinet Training Institute",
     date: "06 Dec 2026",
