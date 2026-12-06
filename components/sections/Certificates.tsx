@@ -88,8 +88,8 @@ export default function Certificates({ locale }: CertificatesProps) {
                   <Award className="text-zinc-400 size-6" />
                 )}
               </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-white text-sm sm:text-base mb-1 line-clamp-3">
+              <div className="flex-1 min-w-0">
+                <h3 className="font-semibold text-white text-sm sm:text-base mb-1 line-clamp-3 break-words">
                   {cert.title}
                 </h3>
                 <p className="text-xs text-zinc-400 mb-2">
@@ -97,7 +97,7 @@ export default function Certificates({ locale }: CertificatesProps) {
                 </p>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-zinc-400 font-mono">
                   <span>{cert.date}</span>
-                  <span className="truncate max-w-[22rem]" title={cert.credential}>
+                  <span className="truncate max-w-full" title={cert.credential}>
                     ID: {cert.credential}
                   </span>
                 </div>
