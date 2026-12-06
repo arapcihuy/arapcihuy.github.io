@@ -13,6 +13,16 @@ export interface Certificate {
 // public/certificates. Urut dari yang terbaru.
 export const certificatesData: Certificate[] = [
   {
+    title: "Fortinet FortiGate 7.6 Operator (NSE 3 track) — Course Completion",
+    issuer: "Fortinet Training Institute",
+    date: "06 Dec 2026",
+    credential: "Certificate ID 1618329517RA",
+    link: "/certificates/fortinet-fortigate-76-operator.pdf",
+    logo: "/logo-fortinet.png",
+    logoLight: true,
+    logoWide: true,
+  },
+  {
     title: "Fortinet NSE 2 — Introduction to Next Generation Firewall 1.0 (Course Completion)",
     issuer: "Fortinet Training Institute",
     date: "06 Dec 2026",
