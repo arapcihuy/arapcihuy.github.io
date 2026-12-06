@@ -79,9 +79,11 @@ export default function Certificates({ locale }: CertificatesProps) {
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="min-w-[280px] sm:min-w-[320px] md:min-w-[380px] bg-zinc-900/40 backdrop-blur-md rounded-xl p-5 border border-white/5 hover:border-white/10 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4 cursor-pointer snap-center"
             >
-              <div className="w-12 h-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+              <div className={`${cert.logoWide ? "w-20" : "w-14"} h-14 rounded-lg ${cert.logoLight ? "bg-white p-1.5" : "bg-white/5"} border border-white/10 flex items-center justify-center flex-shrink-0 relative overflow-hidden`}>
                 {cert.logo ? (
-                  <Image src={cert.logo} alt={cert.title} fill className="object-cover" />
+                  <div className="relative w-full h-full">
+                    <Image src={cert.logo} alt={cert.title} fill className={cert.logoLight ? "object-contain" : "object-cover"} />
+                  </div>
                 ) : (
                   <Award className="text-zinc-400 size-6" />
                 )}

@@ -5,6 +5,8 @@ export interface Certificate {
   credential: string
   link: string
   logo?: string
+  logoLight?: boolean
+  logoWide?: boolean
 }
 
 // Semua sertifikat di bawah ini sudah diklaim dan PDF-nya tersedia di
@@ -16,6 +18,9 @@ export const certificatesData: Certificate[] = [
     date: "06 Dec 2026",
     credential: "Certificate ID 5939170599RA",
     link: "/certificates/fortinet-nse1-cybersecurity-cloud-fundamentals.pdf",
+    logo: "/logo-fortinet.png",
+    logoLight: true,
+    logoWide: true,
   },
   {
     title: "Networking Basics",
@@ -31,6 +36,9 @@ export const certificatesData: Certificate[] = [
     date: "05 Dec 2026",
     credential: "11122428",
     link: "/certificates/simplilearn-intro-networking.pdf",
+    logo: "/logo-simplilearn.png",
+    logoLight: true,
+    logoWide: true,
   },
   {
     title: "CCNA 200-301: Network Fundamentals",
@@ -38,6 +46,9 @@ export const certificatesData: Certificate[] = [
     date: "04 Dec 2026",
     credential: "11118923",
     link: "/certificates/simplilearn-ccna.pdf",
+    logo: "/logo-simplilearn.png",
+    logoLight: true,
+    logoWide: true,
   },
   {
     title: "Introduction to Cybersecurity",
@@ -53,6 +64,9 @@ export const certificatesData: Certificate[] = [
     date: "03 Dec 2026",
     credential: "11118009",
     link: "/certificates/simplilearn-cyber-security-beginner.pdf",
+    logo: "/logo-simplilearn.png",
+    logoLight: true,
+    logoWide: true,
   },
   {
     title: "Etika Konten Kreator (Micro Skill)",
@@ -60,6 +74,8 @@ export const certificatesData: Certificate[] = [
     date: "03 Dec 2026",
     credential: "229134461140-4330/MS/BLSDM KOMDIGI/2026",
     link: "/certificates/digitalent-etika-konten-kreator.pdf",
+    logo: "/logo-digitalent.png",
+    logoLight: true,
   },
   {
     title: "Intro to DFIR: The Divide and Conquer Process",
@@ -67,6 +83,9 @@ export const certificatesData: Certificate[] = [
     date: "03 Dec 2026",
     credential: "fve7wrjqdm",
     link: "/certificates/intro-to-dfir.pdf",
+    logo: "/logo-sleuthkit.png",
+    logoLight: true,
+    logoWide: true,
   },
   {
     title: "Cybersecurity Essentials",
