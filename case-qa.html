@@ -7,7 +7,7 @@
 <meta name="description" content="Audit QA fungsional CRUD: 19 skenario, 19 tes Playwright, 8 temuan (4 prioritas tinggi), dengan bukti mentah dan aplikasi demo sendiri.">
 <meta name="robots" content="index,follow">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/case.css">
+<link rel="stylesheet" href="assets/case.css?v=20261208">
   <link rel="stylesheet" href="assets/motion.css">
   <link rel="stylesheet" href="assets/motion-v3.css">
 <!-- seo:start -->
@@ -115,11 +115,12 @@
       <a href="#masalah">Masalah</a>
       <a href="#pendekatan">Pendekatan</a>
       <a href="#temuan">Temuan utama</a>
+      <a href="#bukti">Bukti</a>
       <a href="#pelajaran">Yang saya pelajari</a></aside>
       <div class="prose">
         <section id="konteks"><h2>Konteks</h2>
           <p>Portofolio QA sering berhenti di kalimat “saya berpengalaman menguji aplikasi”. Rekruter tidak bisa memverifikasinya, dan auditor tidak bisa melihat cara kerja saya. Saya ingin bukti yang bisa dibuka siapa pun: test case, suite otomasi, dan laporan bug dengan bukti mentah.</p>
-          <p>Karena tidak boleh memakai data klien, saya membangun <strong>Warung App</strong> — aplikasi CRUD produk dan pesanan sederhana — lalu menanam delapan bug dengan sengaja di dalamnya.</p>
+          <p>Karena tidak boleh memakai data klien, saya membangun <strong>Warung App</strong> — aplikasi CRUD produk dan pesanan sederhana (Node.js, tanpa dependensi) — lalu menanam delapan bug dengan sengaja di dalamnya.</p>
         </section>
         <section id="masalah"><h2>Masalah</h2>
           <ul>
@@ -149,6 +150,13 @@
             <div class="finding"><span class="sev med">Sedang</span><div><h3>Validasi field wajib tidak jalan</h3><p>Produk tanpa nama tetap tersimpan lewat API. UI mencegahnya, tetapi server tidak — cukup satu request langsung untuk melewati validasi.</p></div></div>
             <div class="finding"><span class="sev low">Rendah</span><div><h3>Pencarian sensitif huruf</h3><p>“kopi” tidak menemukan “Kopi Arabika”. Kecil, tapi mengurangi kepercayaan pada fitur cari.</p></div></div>
           </div>
+        </section>
+        <section id="bukti"><h2>Bukti yang bisa dibuka</h2>
+          <ul>
+            <li><a href="https://github.com/arapcihuy/portfolio-qa-crud-audit" target="_blank" rel="noopener noreferrer">Repo demo + suite Playwright (19 tes)</a></li>
+            <li><a href="https://github.com/arapcihuy/portfolio-qa-crud-audit/blob/master/LAPORAN-AUDIT.md" target="_blank" rel="noopener noreferrer">Laporan audit: 8 temuan + bukti eksekusi</a></li>
+            <li><a href="https://github.com/arapcihuy/portfolio-qa-crud-audit/blob/master/TEST-CASES.md" target="_blank" rel="noopener noreferrer">Test case sheet: 19 skenario</a></li>
+          </ul>
         </section>
         <section id="pelajaran"><h2>Yang saya pelajari</h2>
           <p>Bukti mentah mengubah percakapan. Ketika developer bisa menjalankan perintah yang sama dan melihat respons yang sama, diskusi berpindah dari “saya rasa” ke “ini datanya, ini perbaikannya”.</p>
