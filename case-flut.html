@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit keamanan aplikasi Flut | Rasyid Achmad Fauzi</title>
+<meta name="description" content="Studi kasus audit keamanan aplikasi Flutter: static analysis, intercept traffic, bypass SSL-pinning, authentication bypass, dan IDOR.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/case.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/motion-v3.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://arapcihuy.github.io/case-flut.html">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rasyid Achmad Fauzi">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Audit keamanan aplikasi Flut | Rasyid Achmad Fauzi">
+<meta property="og:description" content="Studi kasus audit keamanan aplikasi Flutter: static analysis, intercept traffic, bypass SSL-pinning, authentication bypass, dan IDOR.">
+<meta property="og:url" content="https://arapcihuy.github.io/case-flut.html">
+<meta property="og:image" content="https://arapcihuy.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kartu portofolio Rasyid Achmad Fauzi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audit keamanan aplikasi Flut | Rasyid Achmad Fauzi">
+<meta name="twitter:description" content="Studi kasus audit keamanan aplikasi Flutter: static analysis, intercept traffic, bypass SSL-pinning, authentication bypass, dan IDOR.">
+<meta name="twitter:image" content="https://arapcihuy.github.io/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Kartu portofolio Rasyid Achmad Fauzi">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Audit keamanan aplikasi Flut | Rasyid Achmad Fauzi","description":"Studi kasus audit keamanan aplikasi Flutter: static analysis, intercept traffic, bypass SSL-pinning, authentication bypass, dan IDOR.","url":"https://arapcihuy.github.io/case-flut.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Lompat ke konten</a>
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Beranda Rasyid Achmad Fauzi">
+      <img class="brand-mark" src="assets/logo-mark.svg" alt="" width="30" height="30" aria-hidden="true">
+      <span class="brand-copy"><strong>Rasyid Achmad Fauzi</strong><small>Full-stack · QA · Security</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama"><a href="index.html#work" class="on">Work</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="certs.html">Certs</a><a href="index.html#writing">Writing</a></nav><details class="mnav"><summary aria-label="Buka menu navigasi">Menu</summary><div><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="certs.html">Certs</a><a href="index.html#writing">Writing</a><a href="assets/CV_Rasyid_Achmad_Fauzi_2026.pdf" download>Unduh CV</a></div></details>
+    <div class="head-right"><a class="cv" href="assets/CV_Rasyid_Achmad_Fauzi_2026.pdf" download>Unduh CV</a><a class="btn" href="index.html#contact">Kontak <span class="arw" aria-hidden="true">↗</span></a></div>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+    <header class="art-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="index.html">Beranda</a><span aria-hidden="true">/</span><a href="index.html#work">Work</a><span aria-hidden="true">/</span><span>03 · Flut</span></p>
+        <p class="mono">Studi kasus · 03</p>
+        <h1>Audit keamanan aplikasi Flut</h1>
+        <p class="dek">Static analysis, intercept traffic, bypass SSL-pinning, lalu uji authentication bypass dan IDOR. Laporan tetap privat; prosesnya bisa diceritakan.</p>
+        <dl class="meta-grid">
+          <div><dt>Peran</dt><dd>Security auditor</dd></div><div><dt>Periode</dt><dd>2025</dd></div><div><dt>Cakupan</dt><dd>Flutter app · API</dd></div><div><dt>Hasil</dt><dd>Laporan privat</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <figure class="viz">
+      <div class="viz-scroll"><svg viewBox="0 0 1200 520" role="img" aria-labelledby="viz3t viz3d">
+        <title id="viz3t">Alur audit keamanan aplikasi Flut</title>
+        <desc id="viz3d">Enam tahap: scope, static analysis, manifest dan secret, intercept traffic, uji auth dan IDOR, lalu laporan privat.</desc>
+        <defs><pattern id="g3" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs>
+        <rect width="1200" height="520" fill="#0c0c0f"/><rect width="1200" height="520" fill="url(#g3)"/>
+        <text x="80" y="120" fill="#a3a39b" font-size="20" font-family="ui-monospace,Menlo,monospace" letter-spacing="3">ALUR AUDIT · STATIC → DYNAMIC → LAPORAN</text>
+        <line x1="80" y1="280" x2="1120" y2="280" stroke="#2f2f36" stroke-width="2"/>
+        <line x1="80" y1="280" x2="900" y2="280" stroke="#7cc4ff" stroke-width="2" opacity=".5"/>
+        <circle cx="100" cy="280" r="12" fill="#0c0c0f" stroke="#7cc4ff" stroke-width="2"/><text x="100" y="238" text-anchor="middle" fill="#e8e8e0" font-size="24" font-family="ui-monospace,Menlo,monospace">01</text><text x="100" y="330" text-anchor="middle" fill="#a3a39b" font-size="19" font-family="-apple-system,Helvetica,Arial,sans-serif">Scope</text><text x="100" y="354" text-anchor="middle" fill="#8c8c84" font-size="16" font-family="ui-monospace,Menlo,monospace">app + API</text>
+        <circle cx="300" cy="280" r="12" fill="#0c0c0f" stroke="#7cc4ff" stroke-width="2"/><text x="300" y="238" text-anchor="middle" fill="#e8e8e0" font-size="24" font-family="ui-monospace,Menlo,monospace">02</text><text x="300" y="330" text-anchor="middle" fill="#a3a39b" font-size="19" font-family="-apple-system,Helvetica,Arial,sans-serif">Static</text><text x="300" y="354" text-anchor="middle" fill="#8c8c84" font-size="16" font-family="ui-monospace,Menlo,monospace">decompile</text>
+        <circle cx="500" cy="280" r="12" fill="#0c0c0f" stroke="#7cc4ff" stroke-width="2"/><text x="500" y="238" text-anchor="middle" fill="#e8e8e0" font-size="24" font-family="ui-monospace,Menlo,monospace">03</text><text x="500" y="330" text-anchor="middle" fill="#a3a39b" font-size="19" font-family="-apple-system,Helvetica,Arial,sans-serif">Manifest</text><text x="500" y="354" text-anchor="middle" fill="#8c8c84" font-size="16" font-family="ui-monospace,Menlo,monospace">secret review</text>
+        <circle cx="700" cy="280" r="12" fill="#0c0c0f" stroke="#7cc4ff" stroke-width="2"/><text x="700" y="238" text-anchor="middle" fill="#e8e8e0" font-size="24" font-family="ui-monospace,Menlo,monospace">04</text><text x="700" y="330" text-anchor="middle" fill="#a3a39b" font-size="19" font-family="-apple-system,Helvetica,Arial,sans-serif">Traffic</text><text x="700" y="354" text-anchor="middle" fill="#8c8c84" font-size="16" font-family="ui-monospace,Menlo,monospace">Burp Suite</text>
+        <circle cx="900" cy="280" r="12" fill="#0c0c0f" stroke="#7cc4ff" stroke-width="2"/><text x="900" y="238" text-anchor="middle" fill="#e8e8e0" font-size="24" font-family="ui-monospace,Menlo,monospace">05</text><text x="900" y="330" text-anchor="middle" fill="#a3a39b" font-size="19" font-family="-apple-system,Helvetica,Arial,sans-serif">Auth / IDOR</text><text x="900" y="354" text-anchor="middle" fill="#8c8c84" font-size="16" font-family="ui-monospace,Menlo,monospace">bypass test</text>
+        <circle cx="1100" cy="280" r="12" fill="#0c0c0f" stroke="#7cc4ff" stroke-width="2"/><text x="1100" y="238" text-anchor="middle" fill="#e8e8e0" font-size="24" font-family="ui-monospace,Menlo,monospace">06</text><text x="1100" y="330" text-anchor="middle" fill="#a3a39b" font-size="19" font-family="-apple-system,Helvetica,Arial,sans-serif">Report</text><text x="1100" y="354" text-anchor="middle" fill="#8c8c84" font-size="16" font-family="ui-monospace,Menlo,monospace">private</text>
+        <text x="80" y="440" fill="#8c8c84" font-size="18" font-family="ui-monospace,Menlo,monospace">TANPA DATA KLIEN DIPUBLIKASIKAN · TEMUAN + REKOMENDASI DI LAPORAN PRIVAT</text>
+      </svg></div>
+      <figcaption><span class="mono">Gambar 01</span> Alur audit yang saya jalankan. Ini urutan proses, bukan timeline insiden. <span class="viz-hint mono">geser ↔</span></figcaption>
+    </figure>
+
+    <figure class="shot">
+      <div class="shot-bar"><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot-title">flut-audit — catatan proses</span><span class="shot-tag">laporan privat</span></div>
+      <div class="shot-body">
+        <div class="shot-split">
+          <div class="console" aria-label="Ringkasan proses audit">
+            <p><span class="t">01</span><span class="lv info">INFO</span>scope: Flutter app + API</p>
+            <p><span class="t">02</span><span class="lv info">INFO</span>static: decompile &amp; manifest review</p>
+            <p><span class="t">03</span><span class="lv info">INFO</span>check: hardcoded secret</p>
+            <p><span class="t">04</span><span class="lv info">INFO</span>dynamic: intercept traffic via Burp Suite</p>
+            <p><span class="t">05</span><span class="lv warn">TEST</span>SSL-pinning bypass</p>
+            <p><span class="t">06</span><span class="lv warn">TEST</span>authentication bypass &amp; IDOR</p>
+            <p><span class="t">07</span><span class="lv ok">DONE</span>laporan privat + rekomendasi</p>
+          </div>
+          <ul class="check">
+            <li><b>✓</b> Scope dan aturan keterlibatan disepakati</li>
+            <li><b>✓</b> Static + dynamic analysis</li>
+            <li><b>✓</b> Uji otentikasi dan otorisasi</li>
+            <li><b>✓</b> Temuan disertai bukti dan risiko</li>
+            <li><b>✓</b> Tidak ada data klien yang dipublikasikan</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption><span class="mono">Gambar 02</span> Ringkasan proses audit. Isi laporan dan data klien tidak ditampilkan.</figcaption>
+    </figure>
+
+    <div class="wrap art-body">
+      <aside class="toc" aria-label="Daftar isi"><p>Isi</p><a href="#konteks">Konteks</a>
+      <a href="#lingkup">Lingkup</a>
+      <a href="#pendekatan">Pendekatan</a>
+      <a href="#temuan">Yang diuji</a>
+      <a href="#pelajaran">Yang saya pelajari</a></aside>
+      <div class="prose">
+        <section id="konteks"><h2>Konteks</h2>
+          <p>Flut adalah platform rekrutmen berbasis video. Saya bergabung di tim cybersecurity untuk membantu mengamankan aplikasi mobile dan API-nya: profil pengguna, video, serta alur otentikasi yang menghubungkan keduanya.</p>
+          <p>Audit mobile tidak cukup dengan membaca kode. Aplikasi harus dijalankan, lalu dilihat apa yang benar-benar dikirim ke server dan apa yang bisa diubah penyerang di tengah jalan.</p>
+        </section>
+        <section id="lingkup"><h2>Lingkup</h2>
+          <ul>
+            <li><strong>Static analysis:</strong> dekompilasi aplikasi Flutter, pemeriksaan manifest, dan penelusuran hardcoded secret.</li>
+            <li><strong>Dynamic analysis:</strong> intercept traffic API dengan Burp Suite setelah melewati proteksi SSL-pinning.</li>
+            <li><strong>Otentikasi &amp; otorisasi:</strong> uji authentication bypass dan IDOR pada endpoint yang menangani objek pengguna.</li>
+            <li><strong>Pelaporan:</strong> temuan, bukti, dampak, dan rekomendasi perbaikan — diserahkan secara privat.</li>
+          </ul>
+        </section>
+        <section id="pendekatan"><h2>Pendekatan</h2>
+          <p>Saya mulai dari threat model sederhana: aset apa yang paling berharga, siapa yang boleh mengaksesnya, dan di lapisan mana keputusan otorisasi diambil. Untuk aplikasi mobile, asumsi “client sudah aman” adalah titik lemah yang paling sering muncul.</p>
+          <p>Setiap temuan harus punya empat bagian: <strong>bukti</strong> (request/response atau artefak), <strong>konteks</strong> (endpoint dan peran), <strong>dampak</strong> (apa yang bisa dilakukan penyerang), dan <strong>rekomendasi</strong> (perbaikan di server, bukan hanya di client).</p>
+        </section>
+        <section id="temuan"><h2>Yang diuji</h2>
+          <div class="findings">
+            <div class="finding"><span class="sev high">Static</span><div><h3>Artefak aplikasi</h3><p>Dekompilasi, manifest, dan penelusuran nilai sensitif yang tidak seharusnya ikut ter-bundle di aplikasi.</p></div></div>
+            <div class="finding"><span class="sev high">Dynamic</span><div><h3>Transport &amp; API</h3><p>Intercept traffic, verifikasi validasi di server, dan pengujian SSL-pinning sebagai kontrol tambahan — bukan pengganti otorisasi.</p></div></div>
+            <div class="finding"><span class="sev med">Authz</span><div><h3>Authentication bypass &amp; IDOR</h3><p>Menguji apakah objek milik pengguna lain bisa diakses dengan mengubah identifier, dan apakah keputusan akses benar-benar dilakukan di server.</p></div></div>
+          </div>
+          <p>Detail temuan dan nama endpoint tidak saya publikasikan karena menyangkut klien. Yang bisa saya bagikan adalah metode dan pelajarannya.</p>
+        </section>
+        <section id="pelajaran"><h2>Yang saya pelajari</h2>
+          <p>SSL-pinning membuat intercept lebih sulit, tapi bukan tembok yang tidak bisa dilewati. Kontrol keamanan yang sebenarnya adalah <strong>otorisasi di server</strong>: setiap objek harus diperiksa kepemilikannya, bukan hanya “apakah request punya token”.</p>
+          <p>Laporan yang berguna tidak ditulis untuk menakut-nakuti. Laporan yang berguna memberi developer urutan perbaikan yang jelas, bukti yang bisa direproduksi, dan risiko yang bisa dipahami manajemen.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="result" aria-label="Hasil"><div class="wrap"><div class="stat"><b>3</b><span>lapis uji: static · dynamic · authz</span></div><div class="stat"><b>1</b><span>laporan privat</span></div><div class="stat"><b>0</b><span>data klien dipublikasikan</span></div></div></section>
+    <section class="next"><div class="wrap"><div><p>Studi kasus berikutnya</p><a href="case-cakra.html">Portal perusahaan PT Cakra Bahana Sakti</a></div><span class="arw" aria-hidden="true">↗</span></div></section>
+    <section class="cta-band">
+      <div class="wrap">
+        <p class="mono">Kontak</p>
+        <h2>Punya aplikasi yang perlu <em>diuji keamanannya?</em></h2>
+        <a class="mail" href="mailto:rasyidahmad180@gmail.com">rasyidahmad180@gmail.com</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Rasyid Achmad Fauzi</p><p>Konten dari CV dan portofolio publik. Situs asli tidak diubah.</p></div></footer>
+
+<script>
+  (function(){
+    var links=[].slice.call(document.querySelectorAll('.toc a'));
+    if(!links.length||!('IntersectionObserver' in window)) return;
+    var map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('on');});
+          var a=map[e.target.id]; if(a) a.classList.add('on');
+        }
+      });
+    },{rootMargin:'-25% 0px -60% 0px',threshold:0});
+    document.querySelectorAll('.prose section[id]').forEach(function(sec){io.observe(sec);});
+  })();
+</script>
+
+<script>
+  (function(){
+    var bar=document.querySelector('.progress'); if(!bar) return;
+    var upd=function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';};
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  })();
+</script>
+<script>
+  (function(){[].forEach.call(document.querySelectorAll('.viz-scroll'),function(el){if(el.scrollWidth>el.clientWidth+20){el.scrollLeft=(el.scrollWidth-el.clientWidth)/2;}});})();
+</script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

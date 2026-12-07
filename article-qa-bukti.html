@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit QA: kenapa saya membuat aplikasi sendiri | Rasyid</title>
+<meta name="description" content="Catatan proses: membuat aplikasi demo sendiri, 19 test case, suite Playwright, dan laporan 8 bug dengan bukti mentah.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/case.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/motion-v3.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://arapcihuy.github.io/article-qa-bukti.html">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rasyid Achmad Fauzi">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Audit QA: kenapa saya membuat aplikasi sendiri | Rasyid">
+<meta property="og:description" content="Catatan proses: membuat aplikasi demo sendiri, 19 test case, suite Playwright, dan laporan 8 bug dengan bukti mentah.">
+<meta property="og:url" content="https://arapcihuy.github.io/article-qa-bukti.html">
+<meta property="og:image" content="https://arapcihuy.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kartu portofolio Rasyid Achmad Fauzi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audit QA: kenapa saya membuat aplikasi sendiri | Rasyid">
+<meta name="twitter:description" content="Catatan proses: membuat aplikasi demo sendiri, 19 test case, suite Playwright, dan laporan 8 bug dengan bukti mentah.">
+<meta name="twitter:image" content="https://arapcihuy.github.io/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Kartu portofolio Rasyid Achmad Fauzi">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Audit QA: kenapa saya membuat aplikasi sendiri | Rasyid","description":"Catatan proses: membuat aplikasi demo sendiri, 19 test case, suite Playwright, dan laporan 8 bug dengan bukti mentah.","url":"https://arapcihuy.github.io/article-qa-bukti.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Lompat ke konten</a>
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Beranda Rasyid Achmad Fauzi">
+      <img class="brand-mark" src="assets/logo-mark.svg" alt="" width="30" height="30" aria-hidden="true">
+      <span class="brand-copy"><strong>Rasyid Achmad Fauzi</strong><small>Full-stack · QA · Security</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama"><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="certs.html">Certs</a><a href="index.html#writing" class="on">Writing</a></nav><details class="mnav"><summary aria-label="Buka menu navigasi">Menu</summary><div><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="certs.html">Certs</a><a href="index.html#writing">Writing</a><a href="assets/CV_Rasyid_Achmad_Fauzi_2026.pdf" download>Unduh CV</a></div></details>
+    <div class="head-right"><a class="cv" href="assets/CV_Rasyid_Achmad_Fauzi_2026.pdf" download>Unduh CV</a><a class="btn" href="index.html#contact">Kontak <span class="arw" aria-hidden="true">↗</span></a></div>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+    <header class="art-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="index.html">Beranda</a><span aria-hidden="true">/</span><a href="index.html#writing">Writing</a><span aria-hidden="true">/</span><span>Catatan proses</span></p>
+        <p class="mono">Writing · Catatan proses</p>
+        <h1>Kenapa saya membuat aplikasi sendiri untuk audit QA</h1>
+        <p class="dek">Portofolio QA harus bisa diverifikasi. Kalau tidak boleh memakai data klien, buat aplikasi demo sendiri — lalu tanam bug-nya dengan sengaja.</p>
+        <dl class="meta-grid">
+          <div><dt>Penulis</dt><dd>Rasyid Achmad Fauzi</dd></div><div><dt>Tanggal</dt><dd>14 Sep 2026</dd></div><div><dt>Baca</dt><dd>6 menit</dd></div><div><dt>Topik</dt><dd>QA · Evidence</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap art-body">
+      <aside class="toc" aria-label="Daftar isi"><p>Isi</p><a href="#kenapa">Kenapa demo sendiri</a>
+      <a href="#skenario">19 skenario, bukan happy path</a>
+      <a href="#bukti">Bukti mentah menghentikan debat</a>
+      <a href="#gagal">14 tes yang sengaja gagal</a>
+      <a href="#prioritas">Prioritas dari dampak</a>
+      <a href="#penutup">Penutup</a></aside>
+      <div class="prose">
+        <section id="kenapa"><h2>Kenapa demo sendiri</h2>
+          <p>Ada dua masalah saat menunjukkan kemampuan QA di portofolio. Pertama, banyak klaim tidak bisa diverifikasi: “saya menemukan bug” tanpa test case atau bukti hanyalah cerita. Kedua, data klien tidak boleh dipakai untuk membuktikannya.</p>
+          <p>Jalan keluarnya: saya membangun aplikasi CRUD sederhana sendiri, lalu <strong>menanam bug dengan sengaja</strong>. Siapa pun bisa menjalankan repo, mengulang langkah yang sama, dan melihat respons yang sama. Tidak ada data orang lain yang tersentuh.</p>
+          <div class="pull">“Bug yang ditanam sengaja tetap bug. Yang berubah: saya bisa membuktikan cara saya menemukannya.”</div>
+        </section>
+        <section id="skenario"><h2>19 skenario, bukan happy path</h2>
+          <p>Uji manual cepat biasanya berhenti di happy path: tambah produk berhasil, edit berhasil, hapus berhasil. Itu belum cukup. Saya memetakan seluruh aksi CRUD dan jalur alternatifnya — edit dengan nilai kosong, cari dengan huruf kecil, paginasi, dan hapus produk yang masih dipakai pesanan.</p>
+          <p>Hasilnya 19 test case. Setiap baris berisi data uji, langkah, hasil yang diharapkan, hasil nyata, status, prioritas, dan bukti. Tidak ada sel yang dikosongkan; kalau hasilnya belum dijalankan, statusnya belum boleh “lolos”.</p>
+        </section>
+        <section id="bukti"><h2>Bukti mentah menghentikan debat</h2>
+          <p>Untuk setiap temuan, saya menyimpan perintah dan respons server. Contohnya bug stok minus: pesanan qty 999 pada produk dengan stok 3 tetap diterima, lalu stok berubah menjadi -996. Bukan “sepertinya stok bisa minus”, tapi respons API yang bisa dijalankan ulang.</p>
+          <p>Bukti seperti ini mengubah percakapan dengan developer. Diskusi tidak lagi soal siapa yang benar, tapi soal langkah reproduksi dan perbaikan yang akan dilakukan.</p>
+        </section>
+        <section id="gagal"><h2>14 tes yang sengaja gagal</h2>
+          <p>Suite Playwright berisi 19 test: 5 test regresi untuk alur yang sudah benar, dan 14 test temuan yang memakai <code>test.fail()</code>. Artinya kegagalan memang diharapkan karena bug-nya sengaja ada. Kalau nanti bug diperbaiki, test akan memberi sinyal bahwa ekspektasi berubah.</p>
+          <p>Ini yang saya sebut <strong>living documentation</strong>: test bukan hanya penjaga regresi, tapi catatan hidup tentang perilaku yang salah dan perilaku yang benar.</p>
+        </section>
+        <section id="prioritas"><h2>Prioritas dari dampak</h2>
+          <p>Delapan temuan diurutkan berdasarkan dampak ke pengguna dan kepercayaan data, bukan urutan penemuan. Empat prioritas tinggi: stok minus, hapus produk yang masih dipakai, paginasi yang menyembunyikan data, dan daftar yang tidak diperbarui setelah simpan.</p>
+          <p>Bug kecil tetap dicatat. Pencarian yang sensitif huruf tidak merusak data, tapi mengurangi kepercayaan pengguna. Prioritas berbeda, tetap harus terlihat.</p>
+        </section>
+        <section id="penutup"><h2>Penutup</h2>
+          <p>Portofolio QA yang baik bukan kumpulan screenshot. Isinya adalah cara berpikir: bagaimana cakupan ditentukan, bagaimana bukti dikumpulkan, bagaimana temuan diprioritaskan, dan bagaimana perbaikan diverifikasi.</p>
+          <p>Repo lengkapnya terbuka: test case, suite Playwright, laporan, dan aplikasi demo. Silakan jalankan sendiri.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="next"><div class="wrap"><div><p>Lihat penerapannya</p><a href="case-qa.html">Portfolio QA — 19 tes, 8 temuan</a></div><span class="arw" aria-hidden="true">↗</span></div></section>
+    <section class="cta-band">
+      <div class="wrap">
+        <p class="mono">Kontak</p>
+        <h2>Butuh QA yang bisa <em>membuktikan temuan?</em></h2>
+        <a class="mail" href="mailto:rasyidahmad180@gmail.com">rasyidahmad180@gmail.com</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Rasyid Achmad Fauzi</p><p>Konten dari CV dan portofolio publik. Situs asli tidak diubah.</p></div></footer>
+
+<script>
+  (function(){
+    var links=[].slice.call(document.querySelectorAll('.toc a'));
+    if(!links.length||!('IntersectionObserver' in window)) return;
+    var map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('on');});
+          var a=map[e.target.id]; if(a) a.classList.add('on');
+        }
+      });
+    },{rootMargin:'-25% 0px -60% 0px',threshold:0});
+    document.querySelectorAll('.prose section[id]').forEach(function(sec){io.observe(sec);});
+  })();
+</script>
+
+<script>
+  (function(){
+    var bar=document.querySelector('.progress'); if(!bar) return;
+    var upd=function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';};
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  })();
+</script>
+<script>
+  (function(){[].forEach.call(document.querySelectorAll('.viz-scroll'),function(el){if(el.scrollWidth>el.clientWidth+20){el.scrollLeft=(el.scrollWidth-el.clientWidth)/2;}});})();
+</script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

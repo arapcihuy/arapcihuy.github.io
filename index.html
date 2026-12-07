@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasyid Achmad Fauzi — Full-Stack, QA & Security</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="description" content="Portofolio Rasyid Achmad Fauzi: full-stack engineer, QA automation, dan cybersecurity di Yogyakarta. 5 studi kasus, 15 sertifikasi, dan bukti produk live.">
+<meta name="robots" content="index,follow">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  :root{
+    --bg:#08080a;
+    --panel:#101013;
+    --panel-2:#141418;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --fg:#f2f2ee;
+    --muted:#a3a39b;
+    --dim:#8c8c84;
+    --accent:#7cc4ff;
+    --accent-soft:rgba(124,196,255,.10);
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Menlo",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+    --serif:"New York","Iowan Old Style",Georgia,serif;
+    --max:1180px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#08080a}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  .skip{position:absolute;left:16px;top:-60px;background:var(--accent);color:#08080a;padding:10px 16px;z-index:100;font-weight:600;border-radius:4px}
+  .skip:focus{top:12px}
+
+  /* Prototype disclosure bar */
+  .proto{background:#0e0e11;border-bottom:1px solid var(--line);position:relative;z-index:60}
+  .proto .wrap{display:flex;align-items:center;gap:10px;min-height:34px;padding-block:6px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 4px var(--accent-soft)}
+  .proto p{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b9b9b0}
+  .proto p b{color:var(--fg);font-weight:600}
+
+  /* Header */
+  .head{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;transition:background .25s ease,border-color .25s ease}
+  .head.scrolled{background:rgba(8,8,10,.92);border-bottom-color:var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:70px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+  .brand-mark{width:30px;height:30px;flex:none;display:block}
+  .brand-copy{display:flex;flex-direction:column;gap:3px;line-height:1.05}
+  .brand-copy strong{font-size:13.5px;letter-spacing:-.01em;color:var(--fg);font-weight:650}
+  .brand-copy small{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:400}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a{font-size:13px;color:var(--muted);padding:8px 0;transition:color .2s ease}
+  .nav a:hover{color:var(--fg)}
+  .head-right{display:flex;align-items:center;gap:18px}
+  .cv{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-strong);padding:5px 0 6px}
+  .cv:hover{color:var(--fg);border-color:var(--fg)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#08080a;font-weight:650;font-size:13px;padding:10px 16px;border-radius:2px;transition:transform .2s ease,filter .2s ease}
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .head-right .btn{background:transparent;color:var(--fg);border:1px solid var(--line-strong)}
+  .head-right .btn:hover{border-color:var(--accent);color:var(--accent);filter:none;transform:none}
+  .btn .arw{font-family:var(--mono);font-size:14px;line-height:1}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:64px 0 54px;border-bottom:1px solid var(--line)}
+  .hero::before{
+    content:"";position:absolute;inset:-40% -20% auto auto;width:760px;height:760px;pointer-events:none;
+    background:radial-gradient(circle at center,rgba(124,196,255,.10),rgba(124,196,255,.035) 38%,transparent 66%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.035;
+    background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 3px 4px);
+    mix-blend-mode:overlay;
+  }
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:56px;align-items:end}
+  .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 26px}
+  .eyebrow .rule{width:40px;height:1px;background:var(--line-strong);display:inline-block}
+  h1{margin:0;font-size:clamp(2.45rem,5.6vw,4.35rem);line-height:1.01;letter-spacing:-.035em;font-weight:640;max-width:16ch}
+  h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--accent);letter-spacing:-.02em}
+  .lede{margin:28px 0 0;max-width:48ch;color:#c9c9c1;font-size:clamp(16px,1.35vw,18px);line-height:1.6}
+  .lede-long{display:inline}
+  .cta-row{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
+  .ghost{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg);border-bottom:1px solid var(--line-strong);padding-bottom:4px;transition:border-color .2s,color .2s}
+  .ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .ghost .arw{font-family:var(--mono)}
+  .hero-mail{margin:18px 0 0;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hero-mail .mono{font-size:10px;color:var(--dim)}
+  .hero-mail a{color:#dcdcd4;border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:color .2s,border-color .2s}
+  .hero-mail a:hover{color:var(--accent);border-color:var(--accent)}
+  section[id],#top{scroll-margin-top:86px}
+  h1,h2,.contact h2{text-wrap:balance}
+
+  /* Dossier card */
+  .dossier{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:3px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .dossier::before,.dossier::after{content:"";position:absolute;width:7px;height:7px;border:1px solid var(--line-strong)}
+  .dossier::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .dossier::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+  .dossier-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .dossier-top span:last-child{color:var(--dim)}
+  .rows{padding:6px 16px 10px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+  .row:last-child{border-bottom:0}
+  .row dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .row dd{margin:0;font-size:14px;line-height:1.45;text-align:right;color:#e2e2dc}
+  .row dd.on{color:var(--accent)}
+  .term{border-top:1px solid var(--line);padding:14px 16px 16px;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--muted)}
+  .term .p{color:var(--accent)}
+  .term .cursor{display:inline-block;width:7px;height:12px;background:var(--accent);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .dossier-proof{display:block;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:14px 16px 16px}
+  .dossier-proof-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:9.5px;color:var(--dim)}
+  .dossier-proof-top span:last-child{display:inline-flex;align-items:center;gap:5px;color:var(--accent)}
+  .dossier-proof-top em{font-style:normal;color:var(--dim)}
+  .live-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);display:inline-block}
+  .dossier-shot{display:block;position:relative;overflow:hidden;border:1px solid var(--line);background:#0b0b0e;isolation:isolate}
+  .dossier-shot img{display:block;width:100%;aspect-ratio:1912/696;object-fit:cover;object-position:center;filter:saturate(.9) contrast(1.04) brightness(1.08);height:auto;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+  .dossier-proof:hover .dossier-shot img{transform:scale(1.035);filter:saturate(1) contrast(1.05) brightness(1)}
+  .dossier-live{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:3px 6px;background:rgba(8,8,10,.82);border:1px solid var(--line-strong);font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);backdrop-filter:blur(6px)}
+  .dossier-live::before{content:"";width:4px;height:4px;background:var(--accent);border-radius:50%}
+  .dossier-proof-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:10px}
+  .dossier-proof-meta b{font-size:13px;line-height:1.2;font-weight:600;color:var(--fg)}
+  .dossier-proof-meta span{font-family:var(--mono);font-size:8.5px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .dossier-proof-meta i{font-style:normal;color:var(--accent);margin-left:3px}
+  .dossier-proof:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (max-width:520px){.brand-mark{width:28px;height:28px}.brand-copy strong{font-size:12px;white-space:nowrap}.brand-copy small{display:none}.dossier-caption b{font-size:12px}.dossier-caption span{font-size:8px}}
+  @media (max-width:420px){.brand-copy strong{font-size:11.5px}.head-right .btn{font-size:11.5px;padding:9px 11px}.mnav summary{padding:0 8px}}
+
+  .hero-proof-inline{display:none}
+  @media (max-width:1100px){
+    .hero-proof-inline{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);text-decoration:none}
+    .hero-proof-inline .mono{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+    .hero-proof-inline b{font-weight:600;color:var(--fg)}
+    .hero-proof-inline i{margin-left:auto;font-style:normal;color:var(--accent);font-family:var(--mono)}
+  }
+  /* Proof strip */
+  .proof{border-bottom:1px solid var(--line);background:#0a0a0c}
+  .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:24px 0;border-left:1px solid var(--line);padding-left:26px}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+  .stat span{display:block;margin-top:5px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+  /* Section scaffold */
+  section{padding:92px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:38px}
+  .sec-head h2{margin:8px 0 0;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.08;letter-spacing:-.03em;font-weight:620}
+  .sec-head .meta{color:var(--dim);text-align:right;max-width:26ch;font-size:12px;line-height:1.6}
+  .kicker{display:inline-flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:6px;height:6px;background:var(--accent);display:inline-block}
+
+  /* Work list */
+  .work{border-top:1px solid var(--line-strong)}
+  .job{display:grid;grid-template-columns:52px minmax(0,1fr) 220px 26px;gap:24px;align-items:start;padding:30px 8px 30px 0;border-bottom:1px solid var(--line);transition:background .25s ease,padding .25s ease}
+  .job:hover{background:linear-gradient(90deg,var(--accent-soft),transparent 60%);padding-left:12px}
+  .job .idx{font-family:var(--mono);font-size:11px;color:var(--dim);padding-top:7px}
+  .job h3{margin:0;font-size:clamp(1.15rem,1.8vw,1.45rem);letter-spacing:-.02em;font-weight:600;line-height:1.25}
+  .job p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.6;max-width:60ch}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#b6b6ad;border:1px solid var(--line);padding:4px 7px;border-radius:2px}
+  .metric{padding-top:4px}
+  .metric b{display:block;font-size:clamp(1.25rem,2vw,1.6rem);letter-spacing:-.02em;color:var(--accent);font-weight:600;line-height:1.15}
+  .metric span{display:block;margin-top:4px;font-size:11.5px;color:var(--dim);line-height:1.45}
+  .job .go{font-family:var(--mono);color:var(--dim);font-size:16px;padding-top:3px;transition:transform .2s,color .2s}
+  .job:hover .go{transform:translate(2px,-2px);color:var(--accent)}
+
+  /* Projects bento */
+  section[id]{scroll-margin-top:78px}
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;transition:border-color .25s,transform .25s,background .25s}
+  .card:hover{border-color:var(--line-strong);transform:translateY(-2px);background:var(--panel-2)}
+  .card.a{grid-column:span 7}
+  .card.b{grid-column:span 5}
+  .card.c{grid-column:span 5}
+  .card.d{grid-column:span 7}
+  .card .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+  .card h3{margin:0;font-size:1.06rem;letter-spacing:-.02em;font-weight:600;line-height:1.3}
+  .card .yr{font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .card p{margin:10px 0 18px;color:var(--muted);font-size:13.5px;line-height:1.6;max-width:46ch}
+  .card .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+  .card .foot .mono{font-size:10.5px;color:var(--dim)}
+  .card .demo{font-size:12px;color:var(--fg);border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+  .card .demo span{color:var(--dim);font-size:11px}
+  .card .media{margin:-24px -24px 20px;height:180px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:#0b0b0e}
+  .card .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.02),rgba(8,8,10,.34));pointer-events:none}
+  .card .media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.82) contrast(1.03) brightness(.86);transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s}
+  .card:hover .media img{transform:scale(1.035);filter:saturate(1) contrast(1.04) brightness(.96)}
+  .portrait{margin:0 0 24px;border:1px solid var(--line);background:var(--panel)}
+  .portrait img{display:block;width:100%;height:280px;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.05);transition:filter .4s}
+  .portrait:hover img{filter:grayscale(0) contrast(1.03)}
+  .portrait figcaption{padding:9px 12px;border-top:1px solid var(--line);font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+
+  /* About */
+  .about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;border-top:1px solid var(--line-strong);padding-top:44px}
+  .about p{margin:0 0 18px;color:#c6c6be;font-size:15.5px;line-height:1.75;max-width:62ch}
+  .about p strong{color:var(--fg);font-weight:600}
+  .cert-list{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+  .cert-list li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:#cfcfc7}
+  .cert-list .y{font-family:var(--mono);font-size:10px;color:var(--dim);flex:none}
+  .skills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+
+  /* Writing */
+  .posts{border-top:1px solid var(--line-strong)}
+  .post{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .2s ease,background .2s ease}
+  .post:hover{padding-left:10px;background:linear-gradient(90deg,rgba(255,255,255,.025),transparent)}
+  .post time{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
+  .post h3{margin:0;font-size:15px;font-weight:500;color:#e4e4dc}
+  .post .arw{font-family:var(--mono);color:var(--dim);text-align:right}
+
+  /* Experience */
+  .timeline{border-top:1px solid var(--line-strong)}
+  .role{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:26px;align-items:start;padding:24px 8px 24px 0;border-bottom:1px solid var(--line);transition:background .25s ease,padding .25s ease}
+  .role:hover{background:linear-gradient(90deg,var(--accent-soft),transparent 62%);padding-left:12px}
+  .role .when,.role .where{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:4px;line-height:1.6}
+  .role .where{text-align:right}
+  .role h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:#e9e9e1}
+  .kind{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);vertical-align:1px}
+  .role p{margin:7px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65;max-width:65ch}
+  .role .tags{margin-top:10px}
+  .edu{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;padding:24px 0 0}
+  .edu .mono{font-size:10px}
+  .edu p{margin:0;color:var(--muted);font-size:13.5px}
+  .edu p strong{color:var(--fg);font-weight:600}
+  .edu a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid rgba(124,196,255,.35);padding:8px 0 6px}
+
+  /* Contact */
+  .contact{border-top:1px solid var(--line);background:linear-gradient(180deg,#0a0a0c,#0b0b0d);position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;left:50%;bottom:-380px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(124,196,255,.08),transparent 65%);pointer-events:none}
+  .contact .wrap{position:relative;z-index:1}
+  .contact h2{margin:12px 0 0;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.03;letter-spacing:-.035em;font-weight:620;max-width:18ch}
+  .contact h2 em{font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:500}
+  .mail{display:inline-block;margin-top:30px;font-size:clamp(1.25rem,3.2vw,2.3rem);letter-spacing:-.02em;border-bottom:1px solid var(--line-strong);padding-bottom:6px;overflow-wrap:anywhere;transition:color .2s,border-color .2s}
+  .mail:hover{color:var(--accent);border-color:var(--accent)}
+  .socials{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px}
+  .socials a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:5px 0 6px}
+  .socials a:hover{color:var(--fg);border-color:var(--fg)}
+  .contact-form{display:grid;gap:12px;max-width:560px;margin-top:28px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .contact-form label{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  .contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.025);border:1px solid var(--line-strong);border-radius:2px;color:var(--fg);font:inherit;font-size:13px;padding:12px 13px;transition:border-color .2s,background .2s}
+  .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent);background:rgba(124,196,255,.04)}
+  .contact-form textarea{min-height:132px;resize:vertical}
+  .contact-form .btn{justify-self:start;margin-top:2px;cursor:pointer}
+  .contact-form .btn:disabled{opacity:.55;cursor:wait}
+  .form-status{min-height:20px;margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .form-status[data-state="ok"]{color:var(--accent)}
+  .form-status[data-state="err"]{color:#ff9b9b}
+  .form-note{margin:0;font-family:var(--mono);font-size:9px;line-height:1.6;letter-spacing:.04em;color:var(--dim)}
+  .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+  @media(max-width:620px){.form-row{grid-template-columns:1fr}}
+
+  /* Footer */
+  .foot{border-top:1px solid var(--line);padding:26px 0 34px}
+  .foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot p{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+  /* Reveal: konten tetap terlihat tanpa JS; animasi hanya jika JS aktif */
+  .rv{opacity:1;translate:none}
+  html.js .rv{opacity:0;translate:0 14px;transition:opacity .55s ease,translate .55s ease}
+  html.js .rv.in{opacity:1;translate:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    html.js .rv{opacity:1;translate:none;transition:none}
+    .term .cursor{animation:none}
+  }
+
+  .mnav{display:none;position:relative;margin-left:auto;margin-right:8px}
+  .mnav summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--line-strong);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);cursor:pointer}
+  .mnav summary::-webkit-details-marker{display:none}
+  .mnav summary::after{content:"+";margin-left:8px;color:var(--accent)}
+  .mnav[open] summary::after{content:"−"}
+  .mnav>div{position:absolute;right:0;top:calc(100% + 8px);z-index:100;width:210px;max-height:calc(100vh - 140px);overflow:auto;padding:6px;background:#08080a;border:1px solid var(--line-strong);box-shadow:0 20px 50px rgba(0,0,0,.6);isolation:isolate}
+  .mnav>div a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .mnav>div a:hover{background:var(--accent-soft);color:var(--fg)}
+  @media (max-width:760px){.mnav{display:block}}
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .dossier{max-width:460px}
+    .job{grid-template-columns:40px minmax(0,1fr) 180px 20px;gap:18px}
+    .about{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:760px){
+    body{font-size:16px}
+    .head .wrap{gap:12px}
+    .mnav{margin-left:auto;margin-right:0}
+    .brand{gap:8px}
+    .lede-long{display:none}
+    .proto p{font-size:8px;letter-spacing:.07em}
+    .proto .wrap{min-height:30px;padding-block:5px}
+    .wrap{width:calc(100% - 32px)}
+    .nav,.cv{display:none}
+    .head .wrap{min-height:60px}
+    .hero{padding:40px 0 36px}
+    .hero .wrap{gap:28px}
+    h1{max-width:100%}
+    .lede{margin-top:22px}
+    section{padding:48px 0}
+    .cta-row{flex-direction:column;align-items:stretch;gap:10px;margin-top:26px}
+    .cta-row .btn,.cta-row .ghost{justify-content:center;min-height:44px}
+    .cta-row .ghost{border-bottom:0;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+    .hero-mail{margin-top:14px;font-size:14px;color:#cfcfc7}
+    .hero-mail a{display:inline-flex;align-items:center;min-height:44px;color:#ecece6;font-weight:500}
+    .proof .wrap{grid-template-columns:repeat(2,1fr)}
+    .stat{padding:14px 0 14px 16px}
+    .stat:nth-child(odd){border-left:0;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .sec-head{flex-direction:column;align-items:start;gap:10px;margin-bottom:22px}
+    .sec-head .meta{text-align:left}
+    .job{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:22px 0}
+    .job .metric{grid-column:2;padding-top:2px}
+    .job .go{display:none}
+    .job p{font-size:13.5px}
+    .bento{grid-template-columns:1fr}
+    .card.a,.card.b,.card.c,.card.d{grid-column:span 1}
+    .card{min-height:0;padding:20px}
+    .card .media{margin:-20px -20px 18px;height:180px}
+    .portrait img{height:215px}
+    .role{grid-template-columns:1fr;gap:6px;padding:20px 0}
+    .role .when,.role .where{text-align:left;padding:0}
+    .role .where{font-size:9.5px}
+    .role h3{font-size:14.5px}
+    .post{grid-template-columns:1fr 24px;gap:4px 12px}
+    .post time{grid-column:1}
+    .post h3{grid-column:1}
+    .post .arw{grid-row:1 / span 2;grid-column:2}
+    .contact h2{max-width:100%}
+    .socials{gap:8px 18px;margin-top:26px}
+    .socials a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+  }
+
+  /* Visual pass: progress, ticker, spotlight, motion */
+  .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:120;pointer-events:none}
+  body{animation:pagein .45s ease both}
+  @keyframes pagein{from{opacity:0}to{opacity:1}}
+  @view-transition{navigation:auto}
+  .hero{--mx:82%;--my:18%}
+  .hero::before{background:radial-gradient(circle at var(--mx) var(--my),rgba(124,196,255,.11),rgba(124,196,255,.035) 38%,transparent 66%);transition:background .2s linear}
+  .card{position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--cx,50%) var(--cy,0%),rgba(124,196,255,.11),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .card:hover::before{opacity:1}
+  .card>*{position:relative;z-index:1}
+  .ticker{border-bottom:1px solid var(--line);overflow:hidden;background:#0a0a0c}
+  .ticker-track{display:flex;width:max-content;padding:12px 0;animation:tick 34s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .ticker-track span::after{content:"·";margin:0 24px;color:var(--accent);opacity:.55}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .ticker-track{animation:none}
+  }
+</style>
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/motion-v3.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://arapcihuy.github.io/">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rasyid Achmad Fauzi">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Rasyid Achmad Fauzi — Full-Stack, QA &amp; Security">
+<meta property="og:description" content="Portofolio Rasyid Achmad Fauzi: full-stack engineer, QA automation, dan cybersecurity di Yogyakarta. 5 studi kasus, 15 sertifikasi, dan bukti produk live.">
+<meta property="og:url" content="https://arapcihuy.github.io/">
+<meta property="og:image" content="https://arapcihuy.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kartu portofolio Rasyid Achmad Fauzi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rasyid Achmad Fauzi — Full-Stack, QA &amp; Security">
+<meta name="twitter:description" content="Portofolio Rasyid Achmad Fauzi: full-stack engineer, QA automation, dan cybersecurity di Yogyakarta. 5 studi kasus, 15 sertifikasi, dan bukti produk live.">
+<meta name="twitter:image" content="https://arapcihuy.github.io/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Kartu portofolio Rasyid Achmad Fauzi">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rasyid Achmad Fauzi","jobTitle":"Full-Stack Developer","description":"Full-stack developer di Yogyakarta dengan fokus QA automation dan cybersecurity.","url":"https://arapcihuy.github.io/","image":"https://arapcihuy.github.io/assets/og-cover.png","address":{"@type":"PostalAddress","addressLocality":"Yogyakarta","addressCountry":"ID"},"sameAs":["https://github.com/arapcihuy","https://www.linkedin.com/in/rasyid-ahmad-840b8b250/","https://arapcihuy.github.io"]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Lompat ke konten</a>
+
+<header class="head" id="head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Beranda Rasyid Achmad Fauzi">
+      <img class="brand-mark" src="assets/logo-mark.svg" alt="" width="30" height="30" aria-hidden="true">
+      <span class="brand-copy"><strong>Rasyid Achmad Fauzi</strong><small>Full-stack · QA · Security</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="certs.html">Certs</a>
+      <a href="#writing">Writing</a>
+    </nav><details class="mnav"><summary aria-label="Buka menu navigasi">Menu</summary><div><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="certs.html">Certs</a><a href="index.html#writing">Writing</a><a href="assets/CV_Rasyid_Achmad_Fauzi_2026.pdf" download>Unduh CV</a></div></details>
+    <div class="head-right">
+      <a class="cv" href="assets/CV_Rasyid_Achmad_Fauzi_2026.pdf" download>Unduh CV</a>
+      <a class="btn" href="#contact">Kontak <span class="arw" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow mono"><span class="rule" aria-hidden="true"></span>Full-stack · QA &amp; security · Yogyakarta</p>
+        <h1 id="hero-title">Saya membangun, menguji, dan <em>mengamankan</em> sebelum rilis.</h1>
+        <a class="hero-proof-inline" href="case-sia.html"><span class="mono">bukti terbaru</span><b>SiapPsikotes</b><span>1.200+ soal · PWA</span><i aria-hidden="true">↗</i></a>
+        <p class="lede">Full-stack engineer &amp; QA specialist. 3+ tahun mengirim produk web, mobile, dan embedded<span class="lede-long"> untuk klien kesehatan, manufaktur, dan pendidikan</span> — termasuk CIMEDs × UGM dan SiapPsikotes (1.200+ soal).</p>
+        <div class="cta-row">
+          <a class="btn" href="#work">Lihat 5 studi kasus <span class="arw" aria-hidden="true">↓</span></a>
+          <a class="ghost" href="assets/CV_Rasyid_Achmad_Fauzi_2026.pdf" download>Unduh CV <span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-mail"><span class="mono">Email</span> <a href="mailto:rasyidahmad180@gmail.com">rasyidahmad180@gmail.com</a></p>
+      </div>
+
+      <aside class="dossier" aria-label="Ringkasan profil">
+        <div class="dossier-top mono"><span>profil.txt</span><span>v2026.12</span></div>
+        <dl class="rows">
+          <div class="row"><dt>Peran</dt><dd>Full-stack engineer</dd></div>
+          <div class="row"><dt>Fokus</dt><dd>Web · QA · security</dd></div>
+          <div class="row"><dt>Basis</dt><dd>Yogyakarta, ID</dd></div>
+          <div class="row"><dt>Status</dt><dd class="on">Open to work</dd></div>
+          <div class="row"><dt>Waktu lokal</dt><dd id="clock">--:-- WIB</dd></div>
+        </dl>
+        <a class="dossier-proof" href="case-sia.html" aria-label="Studi kasus SiapPsikotes: 1.200+ soal tanpa akun">
+          <span class="dossier-proof-top mono"><span>bukti terbaru</span><span><i class="live-dot" aria-hidden="true"></i>Live <em>· 01 / 05</em></span></span>
+          <span class="dossier-shot" aria-hidden="true">
+            <img src="assets/live/sia-question-card.webp" alt="" width="1200" height="437" loading="eager" decoding="async">
+            <span class="dossier-proof-meta"><b>SiapPsikotes</b><span>1.200+ soal · PWA <i aria-hidden="true">↗</i></span></span>
+          </span>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <div class="proof" aria-label="Angka ringkas">
+    <div class="wrap">
+      <div class="stat"><b data-final="15">15</b><span>Sertifikasi</span></div>
+      <div class="stat"><b data-final="19">19</b><span>Tes Playwright</span></div>
+      <div class="stat"><b data-final="08">08</b><span>Temuan QA</span></div>
+      <div class="stat"><b data-final="3+">3+</b><span>Tahun pengalaman</span></div>
+    </div>
+  </div>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>REACT</span><span>NEXT.JS</span><span>TYPESCRIPT</span><span>PLAYWRIGHT</span><span>OWASP TOP 10</span><span>BURP SUITE</span><span>NODE.JS</span><span>LARAVEL</span><span>MYSQL</span><span>FLUTTER</span><span>ESP32</span><span>MQTT</span><span>REACT</span><span>NEXT.JS</span><span>TYPESCRIPT</span><span>PLAYWRIGHT</span><span>OWASP TOP 10</span><span>BURP SUITE</span><span>NODE.JS</span><span>LARAVEL</span><span>MYSQL</span><span>FLUTTER</span><span>ESP32</span><span>MQTT</span></div></div>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="kicker mono">Selected work</span>
+          <h2 id="work-title">Lima proyek, lima bukti kerja.</h2>
+        </div>
+        <p class="meta">Klik untuk halaman lengkap. Format: konteks → tindakan → bukti. Hanya detail yang boleh dipublikasikan.</p>
+      </div>
+
+      <div class="work">
+        <a class="job rv" href="case-cimeds.html" aria-label="Studi kasus: portal CIMEDs bersama UGM">
+          <span class="idx">01</span>
+          <div>
+            <h3>Portal informasi medis CIMEDs bersama UGM</h3>
+            <p>Merancang dan membangun arsitektur frontend–backend portal riset medis, dari state management sampai integrasi database. Prototipe TypeScript, lalu diarahkan ke WordPress untuk maintainability.</p>
+            <div class="tags"><span class="tag">Full-stack</span><span class="tag">TypeScript</span><span class="tag">WordPress</span></div>
+          </div>
+          <div class="metric"><b>UGM</b><span>mitra riset · 2025–2026</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="job rv" href="case-qa.html" aria-label="Studi kasus: audit QA CRUD">
+          <span class="idx">02</span>
+          <div>
+            <h3>Portfolio QA: 19 tes, 8 temuan</h3>
+            <p>Audit fungsional CRUD pada demo app yang saya bangun sendiri. Test case sheet, suite Playwright, dan bukti mentah untuk 8 bug yang ditanam sengaja — 4 di antaranya prioritas tinggi.</p>
+            <div class="tags"><span class="tag">Playwright</span><span class="tag">Test case</span><span class="tag">Bug report</span></div>
+          </div>
+          <div class="metric"><b data-count="8">8</b><span>temuan · 4 prioritas tinggi</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="job rv" href="case-flut.html" aria-label="Studi kasus: audit keamanan aplikasi Flut">
+          <span class="idx">03</span>
+          <div>
+            <h3>Audit keamanan aplikasi Flut</h3>
+            <p>Analisis statis dan dinamis aplikasi Flutter: dekompilasi, manifest, hardcoded secret, intercept API dengan Burp Suite, bypass SSL-pinning, serta uji authentication bypass dan IDOR.</p>
+            <div class="tags"><span class="tag">Mobile security</span><span class="tag">Burp Suite</span><span class="tag">OWASP</span></div>
+          </div>
+          <div class="metric"><b data-count="3">3</b><span>lapis uji · laporan privat</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="job rv" href="case-cakra.html" aria-label="Studi kasus: portal PT Cakra Bahana Sakti">
+          <span class="idx">04</span>
+          <div>
+            <h3>Portal perusahaan PT Cakra Bahana Sakti</h3>
+            <p>Company profile untuk pemasok peralatan gardu: katalog produk, informasi korporat, multi-bahasa, peta lokasi, dan pusat unduhan. Next.js App Router, TypeScript, Tailwind, dan shadcn/ui.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">i18n</span></div>
+          </div>
+          <div class="metric"><b>CBS</b><span>portal · 2025–2026</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="job rv" href="case-sia.html" aria-label="Studi kasus: platform SiapPsikotes">
+          <span class="idx">05</span>
+          <div>
+            <h3>SiapPsikotes: 1.200+ soal, gerbang mutu soal</h3>
+            <p>Latihan psikotes dan CPNS yang bisa dipakai tanpa akun, dengan mode bebas, tryout berwaktu, PWA offline, serta pemeriksaan otomatis untuk kunci jawaban dan konsistensi pembahasan.</p>
+            <div class="tags"><span class="tag">Product</span><span class="tag">PWA</span><span class="tag">Content QA</span></div>
+          </div>
+          <div class="metric"><b>1.200+</b><span>soal · pembahasan</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="kicker mono">Experience</span>
+          <h2 id="experience-title">Dari magang sampai produksi.</h2>
+        </div>
+        <p class="meta">Empat peran yang bisa dilacak ke CV. Fokus pada apa yang saya bangun dan uji, bukan daftar tugas.</p>
+      </div>
+      <div class="timeline">
+        <div class="role rv">
+          <span class="when">2026 — sekarang</span>
+          <div><h3>Full-Stack Developer · PT Ontiyus Karya Mulia <span class="kind">Full-time</span></h3><p>Melanjutkan pengembangan portal informasi medis CIMEDs bersama UGM: arsitektur frontend–backend, state management, integrasi database, lalu verifikasi perilaku lintas browser dan ukuran layar sebelum handover.</p><div class="tags"><span class="tag">React / Vite</span><span class="tag">TypeScript</span><span class="tag">Drizzle</span></div></div>
+          <span class="where">Yogyakarta</span>
+        </div>
+        <div class="role rv">
+          <span class="when">2025 — 2026</span>
+          <div><h3>Full-Stack Website Developer · CIMEDs / UGM <span class="kind">Magang riset</span></h3><p>Membangun portal informasi medis untuk integrasi data kesehatan; prototipe TypeScript, lalu diarahkan ke WordPress untuk maintainability. Peran ini berlanjut sebagai full-time di PT Ontiyus.</p><div class="tags"><span class="tag">Portal</span><span class="tag">TypeScript</span><span class="tag">WordPress</span></div></div>
+          <span class="where">Sleman</span>
+        </div>
+        <div class="role rv">
+          <span class="when">Okt 2025 — Jan 2026</span>
+          <div><h3>Website Portal Developer · PT Cakra Bahana Sakti <span class="kind">Magang</span></h3><p>Mengembangkan portal perusahaan dengan React dan Next.js, layout responsif, konsistensi lintas browser, serta CMS untuk kustomisasi konten. Kebutuhan bisnis diterjemahkan bersama tim desain.</p><div class="tags"><span class="tag">Next.js</span><span class="tag">Tailwind</span><span class="tag">CMS</span></div></div>
+          <span class="where">Sleman</span>
+        </div>
+        <div class="role rv">
+          <span class="when">Agu 2022 — sekarang</span>
+          <div><h3>Full-Stack Developer · Rumbeldirgantara</h3><p>Mengembangkan dan merawat platform les privat siswa SD dengan Vue.js, Firebase, dan Vuex; menjaga navigasi tetap jelas untuk orang tua dan siswa serta mempermudah administrasi konten.</p><div class="tags"><span class="tag">Vue.js</span><span class="tag">Firebase</span><span class="tag">Vuex</span></div></div>
+          <span class="where">Yogyakarta</span>
+        </div>
+      </div>
+      <div class="edu rv">
+        <span class="mono">Pendidikan</span>
+        <p><strong>S1 Teknik Informatika</strong> — Universitas Islam Indonesia, Yogyakarta · 2021–2026 · IPK 3,20/4,00</p>
+        <a href="certs.html">Lihat 15 sertifikasi <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="kicker mono">Projects</span>
+          <h2 id="projects-title">Proyek yang sudah jalan, bukan mockup.</h2>
+        </div>
+        <p class="meta">Produk live dan repo publik. Kartu Work di atas menyimpan studi kasus metodenya; kartu di sini untuk melihat hasil yang sedang berjalan.</p>
+      </div>
+
+      <div class="bento">
+        <a class="card a rv" href="https://siappsikotes.my.id/" target="_blank" rel="noopener" aria-label="siappsikotes — buka situs">
+          <div class="media"><img src="assets/live/thumb-siappsikotes.webp" alt="Tampilan platform latihan psikotes siappsikotes" width="1200" height="380" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="top"><h3>siappsikotes</h3><span class="yr">2026</span></div>
+            <p>Platform latihan psikotes kerja, TIU/TWK CPNS, dan tes IQ berpenjelasan. 1.200+ soal, bisa dipakai tanpa akun. Web app PWA dengan pipeline konten dan Worker untuk progres.</p>
+          </div>
+          <div class="foot"><span class="mono">PWA · Web app · Content QA</span><span class="demo">Live <span aria-hidden="true">↗</span></span></div>
+        </a>
+
+        <a class="card b rv" href="https://github.com/arapcihuy/iot-water-monitoring" target="_blank" rel="noopener" aria-label="IoT Realtime Monitoring — buka repo">
+          <div class="media"><img src="assets/live/thumb-iot.webp" alt="Dashboard monitoring sensor IoT" width="1200" height="380" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="top"><h3>IoT Realtime Monitoring</h3><span class="yr">2026</span></div>
+            <p>Telemetri sensor real-time: ESP32 → Firebase, lalu dashboard untuk membaca tren suhu dan kelembapan. Repo publik saat ini memakai DHT11.</p>
+          </div>
+          <div class="foot"><span class="mono">ESP32 · DHT11 · Firebase</span><span class="demo">Repo <span aria-hidden="true">↗</span></span></div>
+        </a>
+
+        <a class="card c rv" href="https://pt-cakra-bahana-sakti.vercel.app/" target="_blank" rel="noopener" aria-label="Cakra Bahana Sakti — buka situs">
+          <div class="media"><img src="assets/live/thumb-cakra.webp" alt="Hero situs PT Cakra Bahana Sakti" width="1200" height="380" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="top"><h3>Cakra Bahana Sakti</h3><span class="yr">2025</span></div>
+            <p>Portal perusahaan pemasok peralatan gardu. React dan Next.js, layout responsif, serta CMS untuk administrasi konten harian.</p>
+          </div>
+          <div class="foot"><span class="mono">React · Next.js · CMS</span><span class="demo">Live <span aria-hidden="true">↗</span></span></div>
+        </a>
+
+        <a class="card d rv" href="https://www.tiasasolution.com/" target="_blank" rel="noopener" aria-label="TIASA Solution — buka situs">
+          <div class="media"><img src="assets/live/thumb-tiasa.webp" alt="Hero situs TIASA Solution" width="1200" height="380" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="top"><h3>TIASA Solution</h3><span class="yr">2026</span></div>
+            <p>Solusi digital untuk UMKM Yogyakarta: Smart POS, company profile, dan platform manajemen FnB. Full-stack TypeScript, React, dan Laravel.</p>
+          </div>
+          <div class="foot"><span class="mono">TypeScript · Laravel · POS</span><span class="demo">Live <span aria-hidden="true">↗</span></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="kicker mono">About</span>
+          <h2 id="about-title">Full-stack yang menguji dan mengamankan.</h2>
+        </div>
+      </div>
+
+      <div class="about">
+        <div class="rv">
+          <p>Saya <strong>Rasyid Achmad Fauzi</strong>, full-stack engineer dan QA specialist di Yogyakarta. Tiga tahun terakhir saya mengirim produk web, mobile, dan embedded untuk klien kesehatan, manufaktur, dan pendidikan — termasuk portal CIMEDs bersama UGM.</p>
+          <p>Saya bekerja end-to-end: membangun frontend dan backend, menyusun test case, menjalankan Playwright, lalu mengaudit hasilnya sebelum rilis. Untuk keamanan, saya memakai OWASP Top 10, Burp Suite, dan threat modeling — bukan checklist yang berhenti di dokumen.</p>
+          <p>Yang saya jaga: <strong>klaim harus punya bukti</strong>. Temuan tanpa langkah perbaikan yang realistis cuma menambah pekerjaan; test tanpa bukti cuma menambah debat.</p>
+          <div class="skills" aria-label="Keahlian">
+            <span class="tag">React / Next.js</span><span class="tag">TypeScript</span><span class="tag">Playwright</span><span class="tag">OWASP Top 10</span><span class="tag">Laravel / Node</span><span class="tag">MySQL / Firebase</span><span class="tag">Flutter / React Native</span><span class="tag">ESP32 / MQTT</span>
+          </div>
+        </div>
+
+        <div class="rv">
+          <figure class="portrait">
+            <img src="assets/live/profile-rasyid-portrait.webp" alt="Rasyid Achmad Fauzi" width="800" height="1000" loading="lazy" decoding="async">
+            <figcaption class="mono">Rasyid Achmad Fauzi · Yogyakarta</figcaption>
+          </figure>
+          <ul class="cert-list" aria-label="Sertifikasi">
+            <li><span>OPSWAT ICIP — Critical Infrastructure Protection</span><span class="y">2026</span></li>
+            <li><span>AttackIQ — Cyber Threat Intelligence</span><span class="y">2026</span></li>
+            <li><span>Fortinet NSE 1–3 · FortiGate 7.6 Operator</span><span class="y">2026</span></li>
+            <li><span>Cisco — Networking Basics</span><span class="y">2026</span></li>
+            <li><span>Merdeka Siber — Cyber Security Engineer</span><span class="y">2025</span></li>
+            <li><span>Cisco — Cybersecurity Essentials (100/100)</span><span class="y">2024</span></li>
+          </ul>
+          <p class="mono" style="margin-top:14px;letter-spacing:.08em;text-transform:none">15 sertifikasi total · <a href="certs.html" style="color:var(--fg);border-bottom:1px solid var(--line-strong)">lihat semua</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing" aria-labelledby="writing-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="kicker mono">Writing</span>
+          <h2 id="writing-title">Catatan proses, bukan hot take.</h2>
+        </div>
+        <p class="meta">Dokumen dan catatan yang bisa dibuka dan diverifikasi.</p>
+      </div>
+
+      <div class="posts">
+        <a class="post rv" href="article-qa-bukti.html">
+          <time datetime="2026-09-14">14 Sep 2026</time>
+          <h3>Kenapa saya membuat aplikasi sendiri untuk audit QA</h3>
+          <span class="arw" aria-hidden="true">↗</span>
+        </a>
+        <a class="post rv" href="https://github.com/arapcihuy/portfolio-qa-crud-audit/blob/master/LAPORAN-AUDIT.md" target="_blank" rel="noopener">
+          <time datetime="2026-09-14">14 Sep 2026</time>
+          <h3>Laporan audit terbuka: 8 temuan dengan bukti mentah</h3>
+          <span class="arw" aria-hidden="true">↗</span>
+        </a>
+        <a class="post rv" href="https://github.com/arapcihuy/portfolio-qa-crud-audit/blob/master/TEST-CASES.md" target="_blank" rel="noopener">
+          <time datetime="2026-09-14">14 Sep 2026</time>
+          <h3>Test case sheet: 19 skenario, semua sel terisi</h3>
+          <span class="arw" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="mono rv">Kontak</p>
+      <h2 id="contact-title" class="rv">Punya produk yang perlu <em>dibangun atau diamankan?</em></h2>
+      <a class="mail rv" href="mailto:rasyidahmad180@gmail.com">rasyidahmad180@gmail.com</a>
+      <form class="contact-form rv" id="contact-form" action="https://portfolio-prototype-amber.vercel.app/api/contact" method="post" novalidate>
+        <div class="form-row">
+          <div><label for="cf-name">Nama</label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Nama kamu"></div>
+          <div><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required placeholder="nama@email.com"></div>
+        </div>
+        <div><label for="cf-message">Pesan</label><textarea id="cf-message" name="message" maxlength="5000" required placeholder="Ceritakan singkat kebutuhan atau peran yang ingin dibahas."></textarea></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Kirim pesan <span aria-hidden="true">↗</span></button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">Data hanya dipakai untuk membalas pesan. Bisa juga email langsung ke alamat di atas.</p>
+      </form>
+      <div class="socials rv" aria-label="Tautan sosial">
+        <a href="https://www.linkedin.com/in/rasyid-ahmad-840b8b250/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/arapcihuy" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://arapcihuy.github.io" target="_blank" rel="noopener">Website ↗</a>
+        <a href="assets/CV_Rasyid_Achmad_Fauzi_2026.pdf" download>Unduh CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Rasyid Achmad Fauzi</p>
+    <p>Konten dari CV dan portofolio publik. Situs asli tidak diubah.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var head = document.getElementById('head');
+    var onScroll = function () {
+      if (window.scrollY > 8) head.classList.add('scrolled');
+      else head.classList.remove('scrolled');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    var items = document.querySelectorAll('.rv');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var revealAll = function () { items.forEach(function (el) { el.classList.add('in'); }); };
+    if (!('IntersectionObserver' in window) || reduce) {
+      revealAll();
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+      /* jaring aman: jika observer tidak pernah memicu, konten tetap muncul */
+      setTimeout(revealAll, 3000);
+    }
+
+    var clock = document.getElementById('clock');
+    if (clock) {
+      var tick = function () {
+        try {
+          clock.textContent = new Intl.DateTimeFormat('en-GB', {
+            hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta'
+          }).format(new Date()) + ' WIB';
+        } catch (e) { clock.textContent = 'WIB'; }
+      };
+      tick();
+      setInterval(tick, 30000);
+    }
+  })();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar=document.querySelector('.progress');
+  if(bar){
+    var upd=function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';};
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  }
+  var stats=[].slice.call(document.querySelectorAll('.proof .stat b[data-final]'));
+  if(stats.length&&'IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return; io.unobserve(e.target);
+        var el=e.target, raw=el.getAttribute('data-final'), num=parseInt(raw,10), digits=(raw.match(/\d/g)||[]).length, suf=raw.replace(/[0-9]/g,''), t0=0;
+        var tick=function(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/750); var v=Math.round(num*(1-Math.pow(1-k,3)));
+          el.textContent=String(v).padStart(digits,'0')+suf; if(k<1)requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      });
+    },{threshold:.6});
+    stats.forEach(function(el){io.observe(el);});
+  }
+  if(matchMedia('(pointer:fine)').matches&&!reduce){
+    var hero=document.querySelector('.hero');
+    if(hero){hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
+      hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+      hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');},{passive:true});}
+    [].slice.call(document.querySelectorAll('.card')).forEach(function(c){
+      c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();
+        c.style.setProperty('--cx',(e.clientX-r.left)+'px');c.style.setProperty('--cy',(e.clientY-r.top)+'px');},{passive:true});
+    });
+  }
+})();
+</script>
+<script>
+  (function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+    var button = form.querySelector('button[type="submit"]');
+    var original = button.innerHTML;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      button.textContent = 'Mengirim…';
+      status.textContent = '';
+      status.removeAttribute('data-state');
+      var data = Object.fromEntries(new FormData(form).entries());
+      fetch('https://portfolio-prototype-amber.vercel.app/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) throw new Error(j.error || 'Gagal mengirim');
+          form.reset();
+          status.textContent = 'Pesan terkirim. Saya akan membalas lewat email.';
+          status.setAttribute('data-state', 'ok');
+        });
+      }).catch(function () {
+        status.textContent = 'Gagal mengirim. Silakan email langsung ke rasyidahmad180@gmail.com.';
+        status.setAttribute('data-state', 'err');
+      }).finally(function () {
+        button.disabled = false;
+        button.innerHTML = original;
+      });
+    });
+  })();
+</script>
+<script src="assets/motion.js"></script>
+</body>
+</html>
