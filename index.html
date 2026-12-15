@@ -196,7 +196,7 @@
   .card .media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.82) contrast(1.03) brightness(.86);transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s}
   .card:hover .media img{transform:scale(1.035);filter:saturate(1) contrast(1.04) brightness(.96)}
   .portrait{margin:0 0 24px;border:1px solid var(--line);background:var(--panel)}
-  .portrait img{display:block;width:100%;height:280px;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.05);transition:filter .4s}
+  .portrait img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center 12%;filter:grayscale(1) contrast(1.05);transition:filter .4s}
   .portrait:hover img{filter:grayscale(0) contrast(1.03)}
   .portrait figcaption{padding:9px 12px;border-top:1px solid var(--line);font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
 
@@ -322,7 +322,7 @@
     .card.a,.card.b,.card.c,.card.d{grid-column:span 1}
     .card{min-height:0;padding:20px}
     .card .media{margin:-20px -20px 18px;height:180px}
-    .portrait img{height:215px}
+    .portrait img{aspect-ratio:4/5;height:auto;object-position:center 8%}
     .role{grid-template-columns:1fr;gap:6px;padding:20px 0}
     .role .when,.role .where{text-align:left;padding:0}
     .role .where{font-size:9.5px}
