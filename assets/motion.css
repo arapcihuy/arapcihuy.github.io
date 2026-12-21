@@ -1,0 +1,85 @@
+/* Motion layer v2 — accent ice blue, progressive enhancement */
+@keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes glowDrift{from{transform:translate3d(0,0,0) scale(1);opacity:.82}to{transform:translate3d(-3%,4%,0) scale(1.09);opacity:1}}
+@keyframes scanDrift{from{background-position:0 0}to{background-position:0 48px}}
+@keyframes kickPulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes dashFlow{to{stroke-dashoffset:-48}}
+@keyframes nodeIn{from{opacity:0}to{opacity:1}}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.42}}
+@keyframes dotScale{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+
+/* hero entrance */
+.hero .eyebrow{animation:heroRise .6s .02s both cubic-bezier(.2,.7,.2,1)}
+.hero h1{animation:heroRise .75s .08s both cubic-bezier(.2,.7,.2,1)}
+.hero .lede{animation:heroRise .7s .16s both cubic-bezier(.2,.7,.2,1)}
+.hero .cta-row{animation:heroRise .7s .24s both cubic-bezier(.2,.7,.2,1)}
+.hero .hero-mail{animation:heroRise .7s .3s both cubic-bezier(.2,.7,.2,1)}
+.hero .dossier{animation:heroRise .8s .18s both cubic-bezier(.2,.7,.2,1)}
+.hero::before{animation:glowDrift 16s ease-in-out infinite alternate}
+.hero::after{animation:scanDrift 22s linear infinite}
+
+/* detail/article hero */
+.art-hero .crumb{animation:heroRise .5s both cubic-bezier(.2,.7,.2,1)}
+.art-hero h1{animation:heroRise .65s .06s both cubic-bezier(.2,.7,.2,1)}
+.art-hero .dek{animation:heroRise .65s .12s both cubic-bezier(.2,.7,.2,1)}
+.art-hero .meta-grid{animation:heroRise .65s .18s both cubic-bezier(.2,.7,.2,1)}
+.art-hero::before{animation:glowDrift 18s ease-in-out infinite alternate}
+
+/* nav underline */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .28s ease}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+
+/* button sheen */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:-30% -60%;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.42) 50%,transparent 68%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+.btn .arw{position:relative;z-index:1}
+
+/* section accent rule */
+.sec-head h2{position:relative;padding-bottom:12px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width .7s cubic-bezier(.2,.8,.2,1) .12s}
+.sec-head.in h2::after{width:46px}
+.kicker::before{animation:kickPulse 3.4s ease-in-out infinite}
+
+/* stat hover */
+.proof .stat b{transition:color .25s ease}
+.proof .stat:hover b{color:var(--accent)}
+
+/* card / row tilt */
+.card,.job{--rx:0deg;--ry:0deg;transform-style:preserve-3d}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-2px)}
+  .job:hover{transform:perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry))}
+}
+
+/* diagram motion */
+.viz.in svg line:not([stroke-dasharray]){stroke-dasharray:1800;stroke-dashoffset:1800;animation:drawLine 1.7s cubic-bezier(.2,.8,.2,1) both}
+.viz.in svg line[stroke-dasharray]{animation:dashFlow 1.8s linear infinite}
+.viz.in svg g{animation:nodeIn .8s ease both}
+.viz.in svg g:nth-of-type(2){animation-delay:.06s}
+.viz.in svg g:nth-of-type(3){animation-delay:.12s}
+.viz.in svg g:nth-of-type(4){animation-delay:.18s}
+.viz.in svg g:nth-of-type(5){animation-delay:.24s}
+.viz.in svg g:nth-of-type(6){animation-delay:.3s}
+.viz.in svg g:nth-of-type(7){animation-delay:.36s}
+.viz.in .bar{transform-box:fill-box;transform-origin:left center;animation:barGrow 1.3s .15s cubic-bezier(.2,.8,.2,1) both}
+.viz.in .bar.b2{animation-delay:.48s}
+.viz.in .pl{transform-box:fill-box;transform-origin:center;animation:dotScale 2.6s ease-in-out infinite}
+.viz.in svg circle[stroke="#7cc4ff"]{animation:dotPulse 3.2s ease-in-out infinite}
+.viz.in svg circle[r="86"]{animation:dotPulse 4s ease-in-out infinite}
+
+/* view transitions */
+::view-transition-old(root){animation:pagein .18s ease both reverse}
+::view-transition-new(root){animation:pagein .32s ease both}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .eyebrow,.hero h1,.hero .lede,.hero .cta-row,.hero .hero-mail,.hero .dossier,
+  .art-hero .crumb,.art-hero h1,.art-hero .dek,.art-hero .meta-grid,
+  .hero::before,.hero::after,.art-hero::before,.kicker::before{animation:none!important}
+  .card:hover,.job:hover{transform:none}
+  .sec-head h2::after{transition:none;width:46px}
+  .viz.in svg line,.viz.in svg g,.viz.in .bar,.viz.in .pl,.viz.in svg circle{animation:none!important}
+}
