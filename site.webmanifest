@@ -1,0 +1,11 @@
+{
+  "name": "Rasyid Achmad Fauzi — Full-Stack, QA & Security",
+  "short_name": "Rasyid AF",
+  "icons": [
+    {"src": "/favicon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "/favicon-512.png", "sizes": "512x512", "type": "image/png"}
+  ],
+  "theme_color": "#07070a",
+  "background_color": "#07070a",
+  "display": "standalone"
+}
